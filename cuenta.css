@@ -1,0 +1,560 @@
+/* ============================================================================
+   AMORA STUDIO · Estilos para páginas de cuenta (login, paneles)
+   Usa los mismos tokens de diseño de styles.css. No modifica la portada.
+   ============================================================================ */
+
+.cuenta-pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cuenta-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--borde);
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cuenta-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--tinta);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.cuenta-marca__monograma {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--oro-suave);
+  background: var(--panel-2);
+  color: var(--rosa-oscuro);
+  font-weight: 700;
+}
+
+.cuenta-nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cuenta-nav a {
+  color: var(--tinta-suave);
+  text-decoration: none;
+  font-size: .92rem;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.cuenta-nav a:hover,
+.cuenta-nav a.activo {
+  color: var(--rosa-oscuro);
+  border-bottom-color: var(--rosa);
+}
+
+.cuenta-nav a.peligro { color: var(--rojo); }
+
+.cuenta-main {
+  flex: 1;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+/* Tarjeta de acceso (login / registro) */
+.acceso-panel {
+  width: min(440px, 100%);
+  margin: 40px auto;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 34px 30px;
+}
+
+.acceso-panel__titulo {
+  font-size: 1.5rem;
+  margin: 0 0 6px;
+  color: var(--tinta);
+  letter-spacing: .02em;
+}
+
+.acceso-panel__sub {
+  margin: 0 0 24px;
+  color: var(--tinta-suave);
+  font-size: .92rem;
+}
+
+.campo-cuenta {
+  margin-bottom: 16px;
+}
+
+.campo-cuenta label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  margin-bottom: 6px;
+}
+
+.campo-cuenta input,
+.campo-cuenta select,
+.campo-cuenta textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-suave);
+  background: var(--panel-2);
+  color: var(--tinta);
+  font: inherit;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.campo-cuenta input:focus,
+.campo-cuenta select:focus,
+.campo-cuenta textarea:focus {
+  outline: none;
+  border-color: var(--oro);
+  box-shadow: 0 0 0 3px rgba(185, 143, 62, .18);
+}
+
+.boton-cuenta {
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--rosa);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+
+.boton-cuenta:hover { background: var(--rosa-oscuro); transform: translateY(-1px); }
+.boton-cuenta:disabled { opacity: .6; cursor: wait; transform: none; }
+
+.boton-cuenta--secundario {
+  background: transparent;
+  color: var(--tinta);
+  border: 1px solid var(--borde);
+}
+
+.boton-cuenta--secundario:hover {
+  background: var(--panel-2);
+  color: var(--tinta);
+}
+
+.boton-cuenta--peligro { background: var(--rojo); }
+.boton-cuenta--peligro:hover { background: #a33f3f; }
+
+.cuenta-cambiar {
+  margin-top: 18px;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--tinta-suave);
+}
+
+.cuenta-cambiar a { color: var(--rosa-oscuro); font-weight: 600; }
+
+.cuenta-aviso {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radio-suave);
+  font-size: .9rem;
+  display: none;
+}
+
+.cuenta-aviso.visible { display: block; }
+.cuenta-aviso--error { background: #fbeaea; color: var(--rojo); border: 1px solid #efc9c9; }
+.cuenta-aviso--ok { background: #eaf4ee; color: var(--verde); border: 1px solid #c9e3d3; }
+.cuenta-aviso--info { background: #f0eef7; color: var(--lila); border: 1px solid #d8d3ea; }
+
+/* Panel: cabecera y estadísticas */
+.panel-titulo {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+  color: var(--tinta);
+}
+
+.panel-sub {
+  margin: 0 0 28px;
+  color: var(--tinta-suave);
+}
+
+.panel-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.stat-tarjeta {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 18px 20px;
+  box-shadow: var(--sombra);
+}
+
+.stat-tarjeta__etiqueta {
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--tinta-suave);
+  margin: 0 0 6px;
+}
+
+.stat-tarjeta__valor {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--rosa-oscuro);
+  margin: 0;
+}
+
+.panel-bloque {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 24px;
+  box-shadow: var(--sombra);
+  margin-bottom: 24px;
+}
+
+.panel-bloque__titulo {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+  color: var(--tinta);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Tablas de datos */
+.tabla-cuenta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+
+.tabla-cuenta th {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--borde);
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--tinta-suave);
+  white-space: nowrap;
+}
+
+.tabla-cuenta td {
+  padding: 12px;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: top;
+}
+
+.tabla-cuenta tr:last-child td { border-bottom: none; }
+
+.tabla-envoltura { overflow-x: auto; }
+
+/* Badges de estado */
+.badge-estado {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.badge-estado--pendiente { background: #f7ecd9; color: var(--ambar); }
+.badge-estado--aceptada { background: #eaf4ee; color: var(--verde); }
+.badge-estado--rechazada { background: #fbeaea; color: var(--rojo); }
+.badge-estado--finalizada { background: #f0eef7; color: var(--lila); }
+
+/* Acciones de fila */
+.acciones-fila {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.boton-mini {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--panel-2);
+  color: var(--tinta);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+  white-space: nowrap;
+}
+
+.boton-mini:hover { border-color: var(--oro); background: #fdf4ec; }
+.boton-mini--ok { color: var(--verde); border-color: #c9e3d3; }
+.boton-mini--ok:hover { background: #eaf4ee; }
+.boton-mini--mal { color: var(--rojo); border-color: #efc9c9; }
+.boton-mini--mal:hover { background: #fbeaea; }
+
+/* Lista de notificaciones */
+.notif-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--borde);
+  align-items: flex-start;
+}
+
+.notif-item:last-child { border-bottom: none; }
+.notif-item--nueva { background: #fdf7f9; }
+
+.notif-icono {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--rosa-suave);
+  color: var(--rosa-oscuro);
+  flex-shrink: 0;
+}
+
+.notif-cuerpo strong { display: block; color: var(--tinta); margin-bottom: 2px; }
+.notif-cuerpo p { margin: 0; font-size: .88rem; color: var(--tinta-suave); }
+.notif-cuerpo time { font-size: .76rem; color: var(--tinta-suave); }
+
+/* Estado vacío */
+.estado-vacio {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--tinta-suave);
+  font-size: .95rem;
+}
+
+/* Fila de formulario inline */
+.fila-formulario {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.fila-formulario .campo-cuenta { flex: 1 1 180px; margin-bottom: 0; }
+
+/* Barra superior de conexión */
+.conexion-barra {
+  padding: 6px 16px;
+  text-align: center;
+  font-size: .8rem;
+  letter-spacing: .03em;
+  background: #eaf4ee;
+  color: var(--verde);
+  border-bottom: 1px solid #c9e3d3;
+}
+
+.conexion-barra.offline {
+  background: #f7ecd9;
+  color: var(--ambar);
+  border-bottom-color: #e8d5b0;
+}
+
+/* Aviso flotante */
+.aviso-flotante-cuenta {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--tinta);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: .9rem;
+  box-shadow: var(--sombra-flotante);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  z-index: 3000;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.aviso-flotante-cuenta.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.aviso-flotante-cuenta--error { background: var(--rojo); }
+.aviso-flotante-cuenta--ok { background: var(--verde); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .cuenta-header { padding: 14px 16px; }
+  .cuenta-main { padding: 22px 16px 48px; }
+  .acceso-panel { padding: 26px 20px; margin-top: 16px; }
+  .panel-stats { grid-template-columns: 1fr 1fr; }
+  .tabla-cuenta th, .tabla-cuenta td { padding: 8px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  /* La página principal maneja su propio modo oscuro con .modo-oscuro en html.
+     Aquí respetamos la clase si existe. */
+}
+
+/* Catalogo informativo del panel cliente */
+.catalogo-cuenta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.catalogo-item{border:1px solid var(--borde);border-radius:var(--radio);background:var(--panel-2);padding:18px;display:flex;flex-direction:column;gap:8px}
+.catalogo-item h3{margin:0;font-size:1.05rem;color:var(--tinta)}
+.catalogo-item p{margin:0;font-size:.9rem;color:var(--tinta-suave);line-height:1.5}
+.catalogo-item__meta{font-size:.78rem!important;text-transform:uppercase;letter-spacing:.06em;color:var(--oro-oscuro)!important}
+.catalogo-item .boton-mini{margin-top:auto;align-self:flex-start}
+
+/* Botón de tema en las cabeceras de cuenta */
+.tema-boton--cuenta{min-height:36px;padding:7px 12px;font-size:.78rem}
+@media (max-width: 640px) {
+  .tema-boton--cuenta{min-height:34px;padding:6px 10px;font-size:.72rem}
+}
+
+/* ============================================================================
+   MODO OSCURO DE LAS PÁGINAS DE CUENTA
+   Corrige fondos claros fijos y mejora el contraste de avisos y estados.
+   ============================================================================ */
+html[data-tema="oscuro"] .cuenta-header {
+  background: var(--panel);
+  border-bottom-color: var(--borde);
+}
+
+html[data-tema="oscuro"] .cuenta-nav a.peligro {
+  color: #ef9a9a;
+}
+
+html[data-tema="oscuro"] .conexion-barra {
+  background: #203026;
+  color: #a8d8ba;
+  border-bottom-color: #365443;
+}
+
+html[data-tema="oscuro"] .conexion-barra.offline {
+  background: #332b1e;
+  color: #e8ca8f;
+  border-bottom-color: #4f422a;
+}
+
+html[data-tema="oscuro"] .cuenta-aviso--error {
+  background: #3a2226;
+  color: #f0b6b6;
+  border-color: #5d3438;
+}
+
+html[data-tema="oscuro"] .cuenta-aviso--ok {
+  background: #1f3127;
+  color: #a9d8ba;
+  border-color: #355441;
+}
+
+html[data-tema="oscuro"] .cuenta-aviso--info {
+  background: #272338;
+  color: #c3bce8;
+  border-color: #403a5c;
+}
+
+html[data-tema="oscuro"] .badge-estado--pendiente {
+  background: #3a2f1c;
+  color: #e8ca8f;
+}
+
+html[data-tema="oscuro"] .badge-estado--aceptada {
+  background: #1f3127;
+  color: #a9d8ba;
+}
+
+html[data-tema="oscuro"] .badge-estado--rechazada {
+  background: #3a2226;
+  color: #f0b6b6;
+}
+
+html[data-tema="oscuro"] .badge-estado--finalizada {
+  background: #272338;
+  color: #c3bce8;
+}
+
+html[data-tema="oscuro"] .boton-mini:hover {
+  border-color: var(--oro);
+  background: #332b33;
+}
+
+html[data-tema="oscuro"] .boton-mini--ok {
+  color: #a9d8ba;
+  border-color: #355441;
+}
+
+html[data-tema="oscuro"] .boton-mini--ok:hover {
+  background: #1f3127;
+}
+
+html[data-tema="oscuro"] .boton-mini--mal {
+  color: #f0b6b6;
+  border-color: #5d3438;
+}
+
+html[data-tema="oscuro"] .boton-mini--mal:hover {
+  background: #3a2226;
+}
+
+html[data-tema="oscuro"] .notif-item--nueva {
+  background: rgba(213, 141, 162, .10);
+}
+
+html[data-tema="oscuro"] .aviso-flotante-cuenta {
+  background: #2b252d;
+  color: #f3eae5;
+  border: 1px solid #48404a;
+}
+
+html[data-tema="oscuro"] .aviso-flotante-cuenta--error {
+  background: #7a2f3a;
+  color: #ffe9ec;
+  border-color: #9c4552;
+}
+
+html[data-tema="oscuro"] .aviso-flotante-cuenta--ok {
+  background: #2e5b43;
+  color: #e7f6ec;
+  border-color: #3f7a5b;
+}
+
+html[data-tema="oscuro"] .boton-cuenta {
+  color: #241a1f;
+}
+
+html[data-tema="oscuro"] .boton-cuenta--secundario {
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--borde);
+}
+
+html[data-tema="oscuro"] .boton-cuenta--peligro {
+  color: #fff;
+}
+

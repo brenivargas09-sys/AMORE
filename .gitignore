@@ -1,0 +1,22 @@
+# Documentos y evidencias (no son parte de la PWA)
+*.docx
+*.pdf
+*.tmp
+~$*
+
+# Respaldos y herramientas locales
+.herramientas/
+.respaldo-*/
+*_backup*
+*.bak
+
+# Secretos / configuración local
+.env
+*.env
+data/*.db
+*.db-shm
+*.db-wal
+
+# Sistema
+Thumbs.db
+.DS_Store

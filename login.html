@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso de clientes · AMORA STUDIO</title>
+  <meta name="theme-color" content="#352a35">
+  <link rel="icon" href="icons/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cuenta.css">
+  <script src="cuenta-tema.js"></script>
+</head>
+<body class="cuenta-pagina">
+
+  <div class="conexion-barra" id="barraConexion">En línea</div>
+
+  <header class="cuenta-header">
+    <a class="cuenta-marca" href="index.html">
+      <span class="cuenta-marca__monograma" aria-hidden="true">A</span>
+      <span>AMORA <em>STUDIO</em></span>
+    </a>
+    <nav class="cuenta-nav">
+      <button class="tema-boton tema-boton--cuenta" id="btnTemaCuenta" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+        <span id="iconoTemaCuenta" aria-hidden="true">☾</span><span id="textoTemaCuenta">Modo oscuro</span>
+      </button>
+      <a href="index.html">Volver al sitio</a>
+    </nav>
+  </header>
+
+  <main class="cuenta-main">
+
+    <!-- LOGIN -->
+    <section class="acceso-panel" id="panelLogin">
+      <h1 class="acceso-panel__titulo">Acceso de clientes</h1>
+      <p class="acceso-panel__sub">Inicia sesión para consultar tus solicitudes y notificaciones.</p>
+
+      <form id="formLogin" novalidate>
+        <div class="campo-cuenta">
+          <label for="loginEmail">Correo electrónico</label>
+          <input id="loginEmail" type="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+        </div>
+        <div class="campo-cuenta">
+          <label for="loginPassword">Contraseña</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </div>
+        <button class="boton-cuenta" type="submit" id="btnLogin">Entrar</button>
+      </form>
+
+      <div class="cuenta-aviso" id="avisoLogin" role="alert"></div>
+
+      <p class="cuenta-cambiar">
+        ¿Aún no tienes cuenta? <a href="#" id="irRegistro">Crear una cuenta</a>
+      </p>
+    </section>
+
+    <!-- REGISTRO -->
+    <section class="acceso-panel" id="panelRegistro" hidden>
+      <h1 class="acceso-panel__titulo">Crear cuenta</h1>
+      <p class="acceso-panel__sub">Regístrate para solicitar cotizaciones y dar seguimiento a tu evento.</p>
+
+      <form id="formRegistro" novalidate>
+        <div class="campo-cuenta">
+          <label for="regNombre">Nombre completo</label>
+          <input id="regNombre" type="text" autocomplete="name" required maxlength="80" placeholder="Ej. Mariana López">
+        </div>
+        <div class="campo-cuenta">
+          <label for="regEmail">Correo electrónico</label>
+          <input id="regEmail" type="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+        </div>
+        <div class="campo-cuenta">
+          <label for="regPassword">Contraseña</label>
+          <input id="regPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </div>
+        <div class="campo-cuenta">
+          <label for="regPassword2">Confirmar contraseña</label>
+          <input id="regPassword2" type="password" autocomplete="new-password" required minlength="6" placeholder="Repite la contraseña">
+        </div>
+        <button class="boton-cuenta" type="submit" id="btnRegistro">Crear mi cuenta</button>
+      </form>
+
+      <div class="cuenta-aviso" id="avisoRegistro" role="alert"></div>
+
+      <p class="cuenta-cambiar">
+        ¿Ya tienes cuenta? <a href="#" id="irLogin">Iniciar sesión</a>
+      </p>
+    </section>
+
+  </main>
+
+  <div class="aviso-flotante-cuenta" id="avisoFlotante"></div>
+
+  <script src="api-service.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const panelLogin = $('panelLogin');
+      const panelRegistro = $('panelRegistro');
+
+      /* ---------- Avisos ---------- */
+      let relojAviso = null;
+      function avisar(texto, tipo) {
+        const aviso = $('avisoFlotante');
+        aviso.textContent = texto;
+        aviso.className = 'aviso-flotante-cuenta visible' + (tipo ? ' aviso-flotante-cuenta--' + tipo : '');
+        clearTimeout(relojAviso);
+        relojAviso = setTimeout(() => aviso.classList.remove('visible'), 3200);
+      }
+
+      function mostrarAvisoPanel(elemento, texto, tipo) {
+        elemento.textContent = texto;
+        elemento.className = 'cuenta-aviso visible cuenta-aviso--' + (tipo || 'info');
+      }
+
+      function ocultarAvisoPanel(elemento) {
+        elemento.className = 'cuenta-aviso';
+        elemento.textContent = '';
+      }
+
+      /* ---------- Conexión ---------- */
+      function actualizarConexion() {
+        const barra = $('barraConexion');
+        if (navigator.onLine) {
+          barra.textContent = 'En línea · conectado al servidor de AMORA STUDIO';
+          barra.classList.remove('offline');
+        } else {
+          barra.textContent = 'Sin conexión · algunas acciones no estarán disponibles';
+          barra.classList.add('offline');
+        }
+      }
+      window.addEventListener('online', actualizarConexion);
+      window.addEventListener('offline', actualizarConexion);
+      actualizarConexion();
+
+      /* ---------- Cambio entre paneles ---------- */
+      $('irRegistro').addEventListener('click', (e) => {
+        e.preventDefault();
+        panelLogin.hidden = true;
+        panelRegistro.hidden = false;
+        $('regNombre').focus();
+      });
+
+      $('irLogin').addEventListener('click', (e) => {
+        e.preventDefault();
+        panelRegistro.hidden = true;
+        panelLogin.hidden = false;
+        $('loginEmail').focus();
+      });
+
+      /* ---------- Ir al panel según rol ---------- */
+      function irAlPanel(user) {
+        const rol = (user && user.rol) || (user && user.role) || 'client';
+        if (rol === 'admin') {
+          window.location.href = 'panel-admin.html';
+        } else {
+          window.location.href = 'panel-cliente.html';
+        }
+      }
+
+      /* ---------- Login ---------- */
+      $('formLogin').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const aviso = $('avisoLogin');
+        ocultarAvisoPanel(aviso);
+
+        const email = $('loginEmail').value.trim();
+        const password = $('loginPassword').value;
+
+        if (!email || !password) {
+          mostrarAvisoPanel(aviso, 'Escribe tu correo y contraseña.', 'error');
+          return;
+        }
+
+        const boton = $('btnLogin');
+        boton.disabled = true;
+        boton.textContent = 'Entrando…';
+
+        const result = await window.AMORA_API.login(email, password);
+
+        boton.disabled = false;
+        boton.textContent = 'Entrar';
+
+        if (result.success) {
+          avisar('¡Bienvenido de nuevo!', 'ok');
+          const user = result.data.user || {};
+          setTimeout(() => irAlPanel(user), 500);
+        } else {
+          mostrarAvisoPanel(aviso, result.error || 'No se pudo iniciar sesión.', 'error');
+        }
+      });
+
+      /* ---------- Registro ---------- */
+      $('formRegistro').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const aviso = $('avisoRegistro');
+        ocultarAvisoPanel(aviso);
+
+        const nombre = $('regNombre').value.trim();
+        const email = $('regEmail').value.trim();
+        const pass = $('regPassword').value;
+        const pass2 = $('regPassword2').value;
+
+        if (!nombre) {
+          mostrarAvisoPanel(aviso, 'Escribe tu nombre completo.', 'error');
+          return;
+        }
+        if (!email) {
+          mostrarAvisoPanel(aviso, 'Escribe tu correo electrónico.', 'error');
+          return;
+        }
+        if (pass.length < 6) {
+          mostrarAvisoPanel(aviso, 'La contraseña debe tener al menos 6 caracteres.', 'error');
+          return;
+        }
+        if (pass !== pass2) {
+          mostrarAvisoPanel(aviso, 'Las contraseñas no coinciden.', 'error');
+          return;
+        }
+
+        const boton = $('btnRegistro');
+        boton.disabled = true;
+        boton.textContent = 'Creando cuenta…';
+
+        const result = await window.AMORA_API.register(email, pass, nombre);
+
+        boton.disabled = false;
+        boton.textContent = 'Crear mi cuenta';
+
+        if (result.success) {
+          avisar('¡Cuenta creada! Entrando…', 'ok');
+          const user = result.data.user || {};
+          setTimeout(() => irAlPanel(user), 600);
+        } else {
+          mostrarAvisoPanel(aviso, result.error || 'No se pudo crear la cuenta.', 'error');
+        }
+      });
+
+      /* ---------- Sesión existente ---------- */
+      (async function comprobarSesion() {
+        const token = window.AMORA_API.obtenerToken();
+        if (!token) return;
+        const perfil = await window.AMORA_API.getPerfil();
+        if (perfil.success) {
+          irAlPanel(perfil.data.user);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

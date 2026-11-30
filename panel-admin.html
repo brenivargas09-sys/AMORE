@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración · AMORA STUDIO</title>
+  <meta name="theme-color" content="#352a35">
+  <link rel="icon" href="icons/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cuenta.css">
+  <script src="cuenta-tema.js"></script>
+</head>
+<body class="cuenta-pagina">
+
+  <div class="conexion-barra" id="barraConexion">En línea</div>
+
+  <header class="cuenta-header">
+    <a class="cuenta-marca" href="index.html">
+      <span class="cuenta-marca__monograma" aria-hidden="true">A</span>
+      <span>AMORA <em>STUDIO</em> · Admin</span>
+    </a>
+    <nav class="cuenta-nav">
+      <a href="#" class="activo" data-vista="dashboard">Dashboard</a>
+      <a href="#" data-vista="solicitudes">Solicitudes</a>
+      <a href="#" data-vista="clientes">Clientes</a>
+      <a href="#" data-vista="catalogo">Catálogo</a>
+      <a href="index.html">Ir al sitio</a>
+      <button class="tema-boton tema-boton--cuenta" id="btnTemaCuenta" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+        <span id="iconoTemaCuenta" aria-hidden="true">☾</span><span id="textoTemaCuenta">Modo oscuro</span>
+      </button>
+      <a href="#" class="peligro" id="btnSalir">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main class="cuenta-main">
+
+    <!-- ============ VISTA: DASHBOARD ============ -->
+    <section id="vistaDashboard">
+      <h1 class="panel-titulo">Panel de administración</h1>
+      <p class="panel-sub">Resumen general de AMORA STUDIO.</p>
+
+      <div class="panel-stats">
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Solicitudes totales</p>
+          <p class="stat-tarjeta__valor" id="statTotal">0</p>
+        </div>
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Pendientes</p>
+          <p class="stat-tarjeta__valor" id="statPendientes">0</p>
+        </div>
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Aceptadas</p>
+          <p class="stat-tarjeta__valor" id="statAceptadas">0</p>
+        </div>
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Rechazadas</p>
+          <p class="stat-tarjeta__valor" id="statRechazadas">0</p>
+        </div>
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Finalizadas</p>
+          <p class="stat-tarjeta__valor" id="statFinalizadas">0</p>
+        </div>
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Clientes únicos</p>
+          <p class="stat-tarjeta__valor" id="statClientes">0</p>
+        </div>
+      </div>
+
+      <div class="panel-bloque">
+        <h2 class="panel-bloque__titulo">Últimas solicitudes</h2>
+        <div class="tabla-envoltura">
+          <table class="tabla-cuenta" id="tablaUltimas">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Evento</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="estado-vacio" id="vacioUltimas" hidden>No hay solicitudes todavía.</p>
+      </div>
+    </section>
+
+    <!-- ============ VISTA: SOLICITUDES ============ -->
+    <section id="vistaSolicitudes" hidden>
+      <h1 class="panel-titulo">Gestión de solicitudes</h1>
+      <p class="panel-sub">Revisa, acepta, rechaza o finaliza las solicitudes de los clientes.</p>
+
+      <div class="panel-bloque">
+        <div class="fila-formulario" style="margin-bottom:18px;">
+          <div class="campo-cuenta">
+            <label for="filtroEstado">Filtrar por estado</label>
+            <select id="filtroEstado">
+              <option value="todos">Todos</option>
+              <option value="pendiente">Pendientes</option>
+              <option value="aceptada">Aceptadas</option>
+              <option value="rechazada">Rechazadas</option>
+              <option value="finalizada">Finalizadas</option>
+            </select>
+          </div>
+          <div class="campo-cuenta">
+            <label for="filtroBuscar">Buscar cliente</label>
+            <input id="filtroBuscar" type="text" placeholder="Nombre o correo…">
+          </div>
+        </div>
+
+        <div class="tabla-envoltura">
+          <table class="tabla-cuenta" id="tablaSolicitudes">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Contacto</th>
+                <th>Servicio</th>
+                <th>Evento</th>
+                <th>Fecha</th>
+                <th>Presupuesto</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="estado-vacio" id="vacioSolicitudes" hidden>No hay solicitudes que coincidan.</p>
+      </div>
+    </section>
+
+    <!-- ============ VISTA: CLIENTES ============ -->
+    <section id="vistaClientes" hidden>
+      <h1 class="panel-titulo">Clientes</h1>
+      <p class="panel-sub">Personas registradas en AMORA STUDIO y su actividad.</p>
+
+      <div class="panel-bloque">
+        <h2 class="panel-bloque__titulo">Directorio de clientes</h2>
+        <div class="tabla-envoltura">
+          <table class="tabla-cuenta" id="tablaClientes">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Correo</th>
+                <th>Solicitudes</th>
+                <th>Última solicitud</th>
+                <th>Registro</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="estado-vacio" id="vacioClientes" hidden>No hay clientes registrados todavía.</p>
+      </div>
+    </section>
+
+    <!-- ============ VISTA: CATÁLOGO ============ -->
+    <section id="vistaCatalogo" hidden>
+      <h1 class="panel-titulo">Catálogo de servicios</h1>
+      <p class="panel-sub">Administra los servicios que aparecen en el sitio.</p>
+
+      <div class="panel-bloque">
+        <h2 class="panel-bloque__titulo">Nuevo servicio</h2>
+        <form id="formServicio">
+          <div class="campo-cuenta">
+            <label for="servNombre">Nombre *</label>
+            <input id="servNombre" type="text" maxlength="80" required placeholder="Ej. Planeación integral">
+          </div>
+          <div class="campo-cuenta">
+            <label for="servDescripcion">Descripción</label>
+            <textarea id="servDescripcion" rows="2" maxlength="300" placeholder="Breve descripción del servicio"></textarea>
+          </div>
+          <div class="fila-formulario">
+            <div class="campo-cuenta">
+              <label for="servCategoria">Categoría</label>
+              <select id="servCategoria">
+                <option value="produccion">Producción</option>
+                <option value="diseno">Diseño</option>
+                <option value="foto-video">Foto y video</option>
+                <option value="invitaciones">Invitaciones</option>
+                <option value="recuerdos">Recuerdos</option>
+              </select>
+            </div>
+            <div class="campo-cuenta">
+              <label for="servPrecio">Rango de precio</label>
+              <input id="servPrecio" type="text" maxlength="40" placeholder="Ej. 14900-27900">
+            </div>
+          </div>
+          <button class="boton-cuenta" type="submit" id="btnCrearServicio">Añadir servicio</button>
+        </form>
+        <div class="cuenta-aviso" id="avisoServicio" role="alert"></div>
+      </div>
+
+      <div class="panel-bloque">
+        <h2 class="panel-bloque__titulo">Servicios actuales</h2>
+        <div class="tabla-envoltura">
+          <table class="tabla-cuenta" id="tablaServicios">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="estado-vacio" id="vacioServicios" hidden>No hay servicios en el catálogo.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="aviso-flotante-cuenta" id="avisoFlotante"></div>
+
+  <script src="api-service.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const API = window.AMORA_API;
+
+      /* ---------- Sesión y rol ---------- */
+      const token = API.obtenerToken();
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      let esAdmin = false;
+
+      /* ---------- Avisos ---------- */
+      let relojAviso = null;
+      function avisar(texto, tipo) {
+        const aviso = $('avisoFlotante');
+        aviso.textContent = texto;
+        aviso.className = 'aviso-flotante-cuenta visible' + (tipo ? ' aviso-flotante-cuenta--' + tipo : '');
+        clearTimeout(relojAviso);
+        relojAviso = setTimeout(() => aviso.classList.remove('visible'), 3200);
+      }
+
+      function avisoPanel(el, texto, tipo) {
+        el.textContent = texto;
+        el.className = 'cuenta-aviso visible cuenta-aviso--' + (tipo || 'info');
+      }
+
+      function limpiarAvisoPanel(el) {
+        el.className = 'cuenta-aviso';
+        el.textContent = '';
+      }
+
+      /* ---------- Conexión ---------- */
+      function actualizarConexion() {
+        const barra = $('barraConexion');
+        if (navigator.onLine) {
+          barra.textContent = 'En línea · conectado al servidor';
+          barra.classList.remove('offline');
+        } else {
+          barra.textContent = 'Sin conexión · el panel requiere conexión';
+          barra.classList.add('offline');
+        }
+      }
+      window.addEventListener('online', actualizarConexion);
+      window.addEventListener('offline', actualizarConexion);
+      actualizarConexion();
+
+      /* ---------- Utilidades ---------- */
+      function fechaLegible(valor) {
+        if (!valor) return '—';
+        const d = new Date(valor + (String(valor).length === 10 ? 'T12:00:00' : ''));
+        if (Number.isNaN(d.getTime())) return '—';
+        try {
+          return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+        } catch (e) {
+          return String(valor);
+        }
+      }
+
+      function claseEstado(estado) {
+        const e = String(estado || 'pendiente').toLowerCase();
+        if (e === 'aceptada' || e === 'aceptado') return 'aceptada';
+        if (e === 'rechazada' || e === 'rechazado') return 'rechazada';
+        if (e === 'finalizada' || e === 'finalizado') return 'finalizada';
+        return 'pendiente';
+      }
+
+      function badge(estado) {
+        const clase = claseEstado(estado);
+        return '<span class="badge-estado badge-estado--' + clase + '">' + (estado || 'pendiente') + '</span>';
+      }
+
+      function escapar(texto) {
+        return String(texto == null ? '' : texto)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ---------- Vistas ---------- */
+      const vistas = {
+        dashboard: $('vistaDashboard'),
+        solicitudes: $('vistaSolicitudes'),
+        clientes: $('vistaClientes'),
+        catalogo: $('vistaCatalogo')
+      };
+
+      function mostrarVista(nombre) {
+        Object.values(vistas).forEach(v => { if (v) v.hidden = true; });
+        const vista = vistas[nombre];
+        if (vista) vista.hidden = false;
+
+        document.querySelectorAll('.cuenta-nav a[data-vista]').forEach(a => {
+          a.classList.toggle('activo', a.dataset.vista === nombre);
+        });
+
+        if (nombre === 'dashboard') cargarDashboard();
+        if (nombre === 'solicitudes') cargarSolicitudes();
+        if (nombre === 'clientes') cargarClientes();
+        if (nombre === 'catalogo') cargarCatalogo();
+      }
+
+      document.querySelectorAll('.cuenta-nav a[data-vista]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          mostrarVista(a.dataset.vista);
+        });
+      });
+
+      $('btnSalir').addEventListener('click', (e) => {
+        e.preventDefault();
+        API.logout();
+        window.location.href = 'index.html';
+      });
+
+      /* ---------- Caché de solicitudes ---------- */
+      let solicitudesCache = [];
+
+      async function obtenerSolicitudes(force) {
+        if (solicitudesCache.length && !force) return solicitudesCache;
+        const result = await API.todasSolicitudesAdmin();
+        solicitudesCache = (result.data && result.data.solicitudes) || [];
+        return solicitudesCache;
+      }
+
+      /* ---------- Dashboard ---------- */
+      async function cargarDashboard() {
+        const solicitudes = await obtenerSolicitudes(true);
+
+        $('statTotal').textContent = solicitudes.length;
+        $('statPendientes').textContent = solicitudes.filter(s => claseEstado(s.status) === 'pendiente').length;
+        $('statAceptadas').textContent = solicitudes.filter(s => claseEstado(s.status) === 'aceptada').length;
+        $('statRechazadas').textContent = solicitudes.filter(s => claseEstado(s.status) === 'rechazada').length;
+        $('statFinalizadas').textContent = solicitudes.filter(s => claseEstado(s.status) === 'finalizada').length;
+
+        const clientes = new Set(solicitudes.map(s => s.cliente_email || s.cliente_nombre).filter(Boolean));
+        $('statClientes').textContent = clientes.size;
+
+        const tbody = $('tablaUltimas').querySelector('tbody');
+        tbody.innerHTML = '';
+        const ultimas = solicitudes.slice(0, 6);
+
+        if (!ultimas.length) {
+          $('vacioUltimas').hidden = false;
+          return;
+        }
+        $('vacioUltimas').hidden = true;
+
+        ultimas.forEach(s => {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + escapar(s.cliente_nombre || '—') + '</td>' +
+            '<td>' + escapar(s.servicio_nombre || '—') + '</td>' +
+            '<td>' + escapar(s.event_type || '—') + '</td>' +
+            '<td>' + fechaLegible(s.event_date) + '</td>' +
+            '<td>' + badge(s.status) + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* ---------- Solicitudes ---------- */
+      async function cargarSolicitudes() {
+        const tbody = $('tablaSolicitudes').querySelector('tbody');
+        tbody.innerHTML = '<tr><td colspan="8">Cargando…</td></tr>';
+
+        const solicitudes = await obtenerSolicitudes(true);
+        const estadoFiltro = $('filtroEstado').value;
+        const busqueda = $('filtroBuscar').value.trim().toLowerCase();
+
+        const filtradas = solicitudes.filter(s => {
+          const okEstado = estadoFiltro === 'todos' || claseEstado(s.status) === estadoFiltro;
+          const texto = ((s.cliente_nombre || '') + ' ' + (s.cliente_email || '')).toLowerCase();
+          const okBusqueda = !busqueda || texto.includes(busqueda);
+          return okEstado && okBusqueda;
+        });
+
+        tbody.innerHTML = '';
+        if (!filtradas.length) {
+          $('vacioSolicitudes').hidden = false;
+          return;
+        }
+        $('vacioSolicitudes').hidden = true;
+
+        filtradas.forEach(s => {
+          const tr = document.createElement('tr');
+          const estado = claseEstado(s.status);
+          tr.innerHTML =
+            '<td>' + escapar(s.cliente_nombre || '—') + '</td>' +
+            '<td>' + escapar(s.cliente_email || '—') + '</td>' +
+            '<td>' + escapar(s.servicio_nombre || '—') + '</td>' +
+            '<td>' + escapar(s.event_type || '—') + '</td>' +
+            '<td>' + fechaLegible(s.event_date) + '</td>' +
+            '<td>' + escapar(s.budget_range || '—') + '</td>' +
+            '<td>' + badge(s.status) + '</td>' +
+            '<td><div class="acciones-fila">' +
+              (estado !== 'aceptada' ? '<button class="boton-mini boton-mini--ok" data-id="' + escapar(s.id) + '" data-nuevo="aceptada">Aceptar</button>' : '') +
+              (estado !== 'rechazada' ? '<button class="boton-mini boton-mini--mal" data-id="' + escapar(s.id) + '" data-nuevo="rechazada">Rechazar</button>' : '') +
+              (estado !== 'finalizada' ? '<button class="boton-mini" data-id="' + escapar(s.id) + '" data-nuevo="finalizada">Finalizar</button>' : '') +
+            '</div></td>';
+
+          tr.querySelectorAll('button[data-nuevo]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const id = btn.dataset.id;
+              const nuevo = btn.dataset.nuevo;
+
+              let obs = null;
+              if (nuevo === 'rechazada') {
+                obs = prompt('Motivo del rechazo (opcional):') || null;
+              } else if (nuevo === 'aceptada') {
+                obs = prompt('Observaciones para el cliente (opcional):') || null;
+              }
+
+              btn.disabled = true;
+              btn.textContent = '…';
+
+              const result = await API.cambiarEstadoSolicitud(id, nuevo, obs);
+
+              if (result.success) {
+                avisar('Solicitud marcada como ' + nuevo, 'ok');
+                solicitudesCache = [];
+                cargarSolicitudes();
+                cargarDashboard();
+              } else {
+                avisar(result.error || 'No se pudo cambiar el estado', 'error');
+                btn.disabled = false;
+                btn.textContent = nuevo === 'aceptada' ? 'Aceptar' : nuevo === 'rechazada' ? 'Rechazar' : 'Finalizar';
+              }
+            });
+          });
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      $('filtroEstado').addEventListener('change', cargarSolicitudes);
+      $('filtroBuscar').addEventListener('input', () => {
+        clearTimeout($('filtroBuscar')._reloj);
+        $('filtroBuscar')._reloj = setTimeout(cargarSolicitudes, 250);
+      });
+
+      /* ---------- Clientes ---------- */
+      async function cargarClientes() {
+        const tbody = $('tablaClientes').querySelector('tbody');
+        tbody.innerHTML = '<tr><td colspan="5">Cargando…</td></tr>';
+
+        const result = await API.clientesAdmin();
+        const clientes = (result.data && result.data.clientes) || [];
+
+        tbody.innerHTML = '';
+        if (!clientes.length) {
+          $('vacioClientes').hidden = false;
+          return;
+        }
+        $('vacioClientes').hidden = true;
+
+        clientes.forEach(c => {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + escapar(c.full_name || '—') + '</td>' +
+            '<td>' + escapar(c.email || '—') + '</td>' +
+            '<td>' + escapar(c.total_solicitudes == null ? 0 : c.total_solicitudes) + '</td>' +
+            '<td>' + fechaLegible(c.ultima_solicitud) + '</td>' +
+            '<td>' + fechaLegible(c.created_at) + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* ---------- Catálogo ---------- */
+      async function cargarCatalogo() {
+        const tbody = $('tablaServicios').querySelector('tbody');
+        tbody.innerHTML = '<tr><td colspan="5">Cargando…</td></tr>';
+
+        const result = await API.todosServiciosAdmin();
+        const servicios = (result.data && result.data.servicios) || [];
+
+        tbody.innerHTML = '';
+        if (!servicios.length) {
+          $('vacioServicios').hidden = false;
+          return;
+        }
+        $('vacioServicios').hidden = true;
+
+        servicios.forEach(s => {
+          const tr = document.createElement('tr');
+          const activo = s.is_active !== false;
+          tr.innerHTML =
+            '<td>' + escapar(s.name) + '</td>' +
+            '<td>' + escapar(s.category || '—') + '</td>' +
+            '<td>' + escapar(s.price_range || '—') + '</td>' +
+            '<td><span class="badge-estado ' + (activo ? 'badge-estado--aceptada' : 'badge-estado--rechazada') + '">' + (activo ? 'Activo' : 'Inactivo') + '</span></td>' +
+            '<td><button class="boton-mini" data-toggle="' + escapar(s.id) + '">' + (activo ? 'Desactivar' : 'Activar') + '</button></td>';
+
+          tr.querySelector('button[data-toggle]').addEventListener('click', async (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            const res = await API.toggleServicio(btn.dataset.toggle);
+            btn.disabled = false;
+            if (res.success) {
+              avisar('Servicio actualizado', 'ok');
+              cargarCatalogo();
+            } else {
+              avisar(res.error || 'No se pudo actualizar', 'error');
+            }
+          });
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      $('formServicio').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const aviso = $('avisoServicio');
+        limpiarAvisoPanel(aviso);
+
+        const nombre = $('servNombre').value.trim();
+        if (!nombre) {
+          avisoPanel(aviso, 'Escribe el nombre del servicio.', 'error');
+          return;
+        }
+
+        const boton = $('btnCrearServicio');
+        boton.disabled = true;
+        boton.textContent = 'Creando…';
+
+        const result = await API.crearServicio({
+          name: nombre,
+          description: $('servDescripcion').value.trim() || null,
+          category: $('servCategoria').value,
+          price_range: $('servPrecio').value.trim() || null
+        });
+
+        boton.disabled = false;
+        boton.textContent = 'Añadir servicio';
+
+        if (result.success) {
+          avisoPanel(aviso, 'Servicio creado correctamente.', 'ok');
+          avisar('Servicio añadido', 'ok');
+          $('formServicio').reset();
+          cargarCatalogo();
+        } else {
+          avisoPanel(aviso, result.error || 'No se pudo crear el servicio.', 'error');
+        }
+      });
+
+      /* ---------- Arranque: verificar rol ---------- */
+      (async function iniciar() {
+        const perfil = await API.getPerfil();
+        if (!perfil.success) {
+          window.location.href = 'login.html';
+          return;
+        }
+
+        const user = perfil.data.user || {};
+        const rol = user.rol || user.role || 'client';
+        if (rol !== 'admin') {
+          window.location.href = 'panel-cliente.html';
+          return;
+        }
+
+        esAdmin = true;
+        mostrarVista('dashboard');
+      })();
+    })();
+  </script>
+</body>
+</html>

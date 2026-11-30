@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi panel · AMORA STUDIO</title>
+  <meta name="theme-color" content="#352a35">
+  <link rel="icon" href="icons/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cuenta.css">
+  <script src="cuenta-tema.js"></script>
+</head>
+<body class="cuenta-pagina">
+
+  <div class="conexion-barra" id="barraConexion">En línea</div>
+
+  <header class="cuenta-header">
+    <a class="cuenta-marca" href="index.html">
+      <span class="cuenta-marca__monograma" aria-hidden="true">A</span>
+      <span>AMORA <em>STUDIO</em></span>
+    </a>
+    <nav class="cuenta-nav">
+      <a href="#" class="activo" data-vista="panel">Mi panel</a>
+      <a href="#" data-vista="solicitud">Nueva solicitud</a>
+      <a href="#" data-vista="catalogo">Catálogo</a>
+      <a href="#" data-vista="misSolicitudes">Mis solicitudes</a>
+      <a href="#" data-vista="notificaciones">Notificaciones <span id="contadorNotif"></span></a>
+      <a href="#" data-vista="perfil">Mi perfil</a>
+      <a href="index.html">Ir al sitio</a>
+      <button class="tema-boton tema-boton--cuenta" id="btnTemaCuenta" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+        <span id="iconoTemaCuenta" aria-hidden="true">☾</span><span id="textoTemaCuenta">Modo oscuro</span>
+      </button>
+      <a href="#" class="peligro" id="btnSalir">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main class="cuenta-main">
+
+    <!-- ============ VISTA: PANEL ============ -->
+    <section id="vistaPanel">
+      <h1 class="panel-titulo">Hola, <span id="nombreUsuario">cliente</span> 👋</h1>
+      <p class="panel-sub">Este es el resumen de tu evento con AMORA STUDIO.</p>
+
+      <div class="panel-stats">
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Solicitudes</p>
+          <p class="stat-tarjeta__valor" id="statTotal">0</p>
+        </div>
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Pendientes</p>
+          <p class="stat-tarjeta__valor" id="statPendientes">0</p>
+        </div>
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Aceptadas</p>
+          <p class="stat-tarjeta__valor" id="statAceptadas">0</p>
+        </div>
+        <div class="stat-tarjeta">
+          <p class="stat-tarjeta__etiqueta">Notificaciones sin leer</p>
+          <p class="stat-tarjeta__valor" id="statNotifs">0</p>
+        </div>
+      </div>
+
+      <div class="panel-bloque">
+        <h2 class="panel-bloque__titulo">
+          Mis solicitudes recientes
+          <span class="acciones-fila">
+            <button class="boton-mini" id="btnVerTodas" type="button">Ver todas</button>
+            <button class="boton-mini" id="btnIrNuevaSolicitud" type="button">+ Nueva solicitud</button>
+          </span>
+        </h2>
+        <div class="tabla-envoltura">
+          <table class="tabla-cuenta" id="tablaRecientes">
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Evento</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="estado-vacio" id="vacioRecientes" hidden>Aún no tienes solicitudes. ¡Crea la primera!</p>
+      </div>
+    </section>
+
+    <!-- ============ VISTA: NUEVA SOLICITUD ============ -->
+    <section id="vistaSolicitud" hidden>
+      <h1 class="panel-titulo">Nueva solicitud de cotización</h1>
+      <p class="panel-sub">Cuéntanos sobre tu evento y te contactaremos con una propuesta.</p>
+
+      <div class="panel-bloque">
+        <form id="formSolicitud">
+          <div class="campo-cuenta">
+            <label for="solServicio">Servicio de interés *</label>
+            <select id="solServicio" required>
+              <option value="">Selecciona un servicio…</option>
+            </select>
+          </div>
+
+          <div class="campo-cuenta">
+            <label for="solTipoEvento">Tipo de evento *</label>
+            <select id="solTipoEvento" required>
+              <option value="">Selecciona…</option>
+              <option value="boda">Boda</option>
+              <option value="compromiso">Compromiso</option>
+              <option value="aniversario">Aniversario</option>
+              <option value="celebracion_especial">Celebración especial</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="campo-cuenta">
+            <label for="solFecha">Fecha del evento *</label>
+            <input id="solFecha" type="date" required>
+          </div>
+
+          <div class="campo-cuenta">
+            <label for="solLugar">Lugar</label>
+            <input id="solLugar" type="text" maxlength="120" placeholder="Ej. Jardín Los Álamos, Cuernavaca">
+          </div>
+
+          <div class="campo-cuenta">
+            <label for="solPresupuesto">Presupuesto aproximado</label>
+            <select id="solPresupuesto">
+              <option value="">Prefiero no decirlo</option>
+              <option value="menos_30k">Menos de $30,000</option>
+              <option value="30k_a_60k">$30,000 a $60,000</option>
+              <option value="60k_a_100k">$60,000 a $100,000</option>
+              <option value="100k_a_200k">$100,000 a $200,000</option>
+              <option value="mas_200k">Más de $200,000</option>
+            </select>
+          </div>
+
+          <div class="campo-cuenta">
+            <label for="solDetalles">Detalles del evento</label>
+            <textarea id="solDetalles" rows="4" maxlength="1000" placeholder="Cuéntanos qué tienes en mente: número de invitados, estilo, colores…"></textarea>
+          </div>
+
+          <button class="boton-cuenta" type="submit" id="btnEnviarSolicitud">Enviar solicitud</button>
+        </form>
+        <div class="cuenta-aviso" id="avisoSolicitud" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- ============ VISTA: CATÁLOGO ============ -->
+    <section id="vistaCatalogo" hidden>
+      <h1 class="panel-titulo">Catálogo de servicios</h1>
+      <p class="panel-sub">Conoce las experiencias que AMORA STUDIO puede crear para tu celebración.</p>
+      <div class="panel-bloque">
+        <div class="catalogo-cuenta" id="listaCatalogo"></div>
+        <p class="estado-vacio" id="vacioCatalogo" hidden>No hay servicios disponibles por ahora.</p>
+      </div>
+    </section>
+
+    <!-- ============ VISTA: MIS SOLICITUDES ============ -->
+    <section id="vistaMisSolicitudes" hidden>
+      <h1 class="panel-titulo">Mis solicitudes</h1>
+      <p class="panel-sub">Historial completo y estado de cada solicitud.</p>
+      <div class="panel-bloque">
+        <div class="tabla-envoltura">
+          <table class="tabla-cuenta" id="tablaTodas">
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Tipo</th>
+                <th>Fecha del evento</th>
+                <th>Estado</th>
+                <th>Observaciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="estado-vacio" id="vacioTodas" hidden>No hay solicitudes registradas.</p>
+      </div>
+    </section>
+
+    <!-- ============ VISTA: NOTIFICACIONES ============ -->
+    <section id="vistaNotificaciones" hidden>
+      <h1 class="panel-titulo">Notificaciones</h1>
+      <p class="panel-sub">Aquí verás los cambios de estado de tus solicitudes.</p>
+      <div class="panel-bloque">
+        <div id="listaNotificaciones"></div>
+        <p class="estado-vacio" id="vacioNotificaciones" hidden>No tienes notificaciones por ahora.</p>
+      </div>
+    </section>
+
+    <!-- ============ VISTA: PERFIL ============ -->
+    <section id="vistaPerfil" hidden>
+      <h1 class="panel-titulo">Mi perfil</h1>
+      <p class="panel-sub">Actualiza tus datos personales.</p>
+      <div class="panel-bloque">
+        <form id="formPerfil">
+          <div class="campo-cuenta">
+            <label for="perfilNombre">Nombre completo</label>
+            <input id="perfilNombre" type="text" maxlength="80" required>
+          </div>
+          <div class="campo-cuenta">
+            <label>Correo electrónico</label>
+            <input id="perfilEmail" type="email" disabled>
+          </div>
+          <button class="boton-cuenta" type="submit" id="btnGuardarPerfil">Guardar cambios</button>
+        </form>
+        <div class="cuenta-aviso" id="avisoPerfil" role="alert"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="aviso-flotante-cuenta" id="avisoFlotante"></div>
+
+  <script src="api-service.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const API = window.AMORA_API;
+
+      /* ---------- Sesión ---------- */
+      const token = API.obtenerToken();
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      let usuarioActual = null;
+
+      /* ---------- Avisos ---------- */
+      let relojAviso = null;
+      function avisar(texto, tipo) {
+        const aviso = $('avisoFlotante');
+        aviso.textContent = texto;
+        aviso.className = 'aviso-flotante-cuenta visible' + (tipo ? ' aviso-flotante-cuenta--' + tipo : '');
+        clearTimeout(relojAviso);
+        relojAviso = setTimeout(() => aviso.classList.remove('visible'), 3200);
+      }
+
+      function avisoPanel(el, texto, tipo) {
+        el.textContent = texto;
+        el.className = 'cuenta-aviso visible cuenta-aviso--' + (tipo || 'info');
+      }
+
+      function limpiarAvisoPanel(el) {
+        el.className = 'cuenta-aviso';
+        el.textContent = '';
+      }
+
+      /* ---------- Conexión ---------- */
+      function actualizarConexion() {
+        const barra = $('barraConexion');
+        if (navigator.onLine) {
+          barra.textContent = 'En línea · tus solicitudes se envían al servidor';
+          barra.classList.remove('offline');
+        } else {
+          barra.textContent = 'Sin conexión · las solicitudes se guardarán y enviarán al reconectar';
+          barra.classList.add('offline');
+        }
+      }
+      window.addEventListener('online', actualizarConexion);
+      window.addEventListener('offline', actualizarConexion);
+      actualizarConexion();
+
+      /* ---------- Utilidades ---------- */
+      function fechaLegible(valor) {
+        if (!valor) return '—';
+        const d = new Date(valor + (String(valor).length === 10 ? 'T12:00:00' : ''));
+        if (Number.isNaN(d.getTime())) return '—';
+        try {
+          return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+        } catch (e) {
+          return String(valor);
+        }
+      }
+
+      function claseEstado(estado) {
+        const e = String(estado || 'pendiente').toLowerCase();
+        if (e === 'aceptada' || e === 'aceptado') return 'aceptada';
+        if (e === 'rechazada' || e === 'rechazado') return 'rechazada';
+        if (e === 'finalizada' || e === 'finalizado') return 'finalizada';
+        return 'pendiente';
+      }
+
+      function badge(estado) {
+        const clase = claseEstado(estado);
+        return '<span class="badge-estado badge-estado--' + clase + '">' + (estado || 'pendiente') + '</span>';
+      }
+
+      function escapar(texto) {
+        return String(texto == null ? '' : texto)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ---------- Vistas ---------- */
+      const vistas = {
+        panel: $('vistaPanel'),
+        solicitud: $('vistaSolicitud'),
+        catalogo: $('vistaCatalogo'),
+        notificaciones: $('vistaNotificaciones'),
+        perfil: $('vistaPerfil'),
+        misSolicitudes: $('vistaMisSolicitudes')
+      };
+
+      function mostrarVista(nombre) {
+        Object.values(vistas).forEach(v => { if (v) v.hidden = true; });
+        const vista = vistas[nombre];
+        if (vista) vista.hidden = false;
+
+        document.querySelectorAll('.cuenta-nav a[data-vista]').forEach(a => {
+          a.classList.toggle('activo', a.dataset.vista === nombre);
+        });
+
+        if (nombre === 'panel') { cargarResumen(); }
+        if (nombre === 'notificaciones') { cargarNotificaciones(); }
+        if (nombre === 'perfil') { cargarPerfilFormulario(); }
+        if (nombre === 'solicitud') { cargarServicios(); }
+        if (nombre === 'catalogo') { cargarCatalogoCliente(); }
+        if (nombre === 'misSolicitudes') { cargarTodasSolicitudes(); }
+      }
+
+      document.querySelectorAll('.cuenta-nav a[data-vista]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const vista = a.dataset.vista;
+          if (vistas[vista]) mostrarVista(vista);
+          else mostrarVista('panel');
+        });
+      });
+
+      $('btnIrNuevaSolicitud').addEventListener('click', () => mostrarVista('solicitud'));
+      $('btnVerTodas').addEventListener('click', () => mostrarVista('misSolicitudes'));
+
+      /* ---------- Salir ---------- */
+      $('btnSalir').addEventListener('click', (e) => {
+        e.preventDefault();
+        API.logout();
+        window.location.href = 'index.html';
+      });
+
+      /* ---------- Cargar perfil ---------- */
+      async function cargarPerfil() {
+        const result = await API.getPerfil();
+        if (result.success) {
+          usuarioActual = result.data.user;
+          const nombre = usuarioActual.full_name || usuarioActual.nombre || 'cliente';
+          $('nombreUsuario').textContent = nombre;
+        } else if (!result.offline) {
+          // Sesión inválida
+          API.logout();
+          window.location.href = 'login.html';
+        }
+      }
+
+      /* ---------- Servicios para el formulario ---------- */
+      let serviciosCargados = [];
+      async function cargarServicios() {
+        const select = $('solServicio');
+        if (select.dataset.cargado === '1') return;
+
+        select.innerHTML = '<option value="">Cargando servicios…</option>';
+        const result = await API.consultarServicios();
+
+        const servicios = Array.isArray(result.data)
+          ? result.data
+          : ((result.data && result.data.servicios) || []);
+
+        // Si no hay servicios en la BD, usar los del sitio
+        const serviciosFallback = [
+          { id: null, name: 'Planeación integral', category: 'produccion' },
+          { id: null, name: 'Diseño y decoración', category: 'diseno' },
+          { id: null, name: 'Foto y video', category: 'foto-video' },
+          { id: null, name: 'Invitaciones digitales', category: 'invitaciones' },
+          { id: null, name: 'Álbum de recuerdos digital', category: 'recuerdos' }
+        ];
+
+        serviciosCargados = servicios.length ? servicios : serviciosFallback;
+
+        select.innerHTML = '<option value="">Selecciona un servicio…</option>';
+        serviciosCargados.forEach((s, i) => {
+          const opt = document.createElement('option');
+          opt.value = s.id || ('fallback-' + i);
+          opt.textContent = s.name || s.nombre || 'Servicio';
+          if (!s.id) {
+            opt.dataset.sinId = '1';
+            opt.dataset.nombre = s.name || s.nombre || '';
+          }
+          select.appendChild(opt);
+        });
+        select.dataset.cargado = result.offline ? '0' : '1';
+      }
+
+      /* ---------- Catálogo informativo ---------- */
+      async function cargarCatalogoCliente() {
+        const contenedor = $('listaCatalogo');
+        contenedor.innerHTML = '<p class="estado-vacio">Cargando catálogo…</p>';
+
+        const result = await API.consultarServicios();
+        const servicios = Array.isArray(result.data)
+          ? result.data
+          : ((result.data && result.data.servicios) || []);
+
+        contenedor.innerHTML = '';
+        if (!servicios.length) {
+          $('vacioCatalogo').hidden = false;
+          return;
+        }
+        $('vacioCatalogo').hidden = true;
+
+        servicios.forEach((s) => {
+          const tarjeta = document.createElement('article');
+          tarjeta.className = 'catalogo-item';
+          tarjeta.innerHTML =
+            '<h3>' + escapar(s.name || 'Servicio') + '</h3>' +
+            '<p>' + escapar(s.description || 'Consulta los detalles con nuestro equipo.') + '</p>' +
+            '<p class="catalogo-item__meta">' +
+              escapar(s.category || 'servicio') +
+              (s.price_range ? ' · ' + escapar(s.price_range) : '') +
+            '</p>' +
+            '<button class="boton-mini" type="button">Solicitar este servicio</button>';
+
+          tarjeta.querySelector('button').addEventListener('click', async () => {
+            mostrarVista('solicitud');
+            await cargarServicios();
+            const select = $('solServicio');
+            if ([...select.options].some((o) => o.value === s.id)) {
+              select.value = s.id;
+            }
+          });
+
+          contenedor.appendChild(tarjeta);
+        });
+      }
+
+      /* ---------- Resumen del panel ---------- */
+      async function cargarResumen() {
+        const [solicitudesRes, notifsRes] = await Promise.all([
+          API.misSolicitudes(),
+          API.misNotificaciones()
+        ]);
+
+        const solicitudes = (solicitudesRes.data && solicitudesRes.data.solicitudes) || [];
+
+        const notificaciones = (notifsRes.data && notifsRes.data.notificaciones) || [];
+
+        $('statTotal').textContent = solicitudes.length;
+        $('statPendientes').textContent = solicitudes.filter(s => claseEstado(s.status) === 'pendiente').length;
+        $('statAceptadas').textContent = solicitudes.filter(s => claseEstado(s.status) === 'aceptada').length;
+
+        const sinLeer = notificaciones.filter(n => !n.is_read).length;
+        $('statNotifs').textContent = sinLeer;
+        $('contadorNotif').textContent = sinLeer > 0 ? '(' + sinLeer + ')' : '';
+
+        // Tabla recientes (máx 5)
+        const tbody = $('tablaRecientes').querySelector('tbody');
+        tbody.innerHTML = '';
+        const recientes = solicitudes.slice(0, 5);
+
+        if (!recientes.length) {
+          $('vacioRecientes').hidden = false;
+        } else {
+          $('vacioRecientes').hidden = true;
+          recientes.forEach(s => {
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td>' + (s.service_name || s.nombre_servicio || s.event_type || '—') + '</td>' +
+              '<td>' + (s.event_type || '—') + '</td>' +
+              '<td>' + fechaLegible(s.event_date || s.created_at) + '</td>' +
+              '<td>' + badge(s.status) + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+      }
+
+      /* ---------- Todas las solicitudes ---------- */
+      async function cargarTodasSolicitudes() {
+        const tbody = $('tablaTodas').querySelector('tbody');
+        tbody.innerHTML = '<tr><td colspan="5">Cargando…</td></tr>';
+
+        const result = await API.misSolicitudes();
+        const solicitudes = (result.data && result.data.solicitudes) || [];
+
+        tbody.innerHTML = '';
+        if (!solicitudes.length) {
+          $('vacioTodas').hidden = false;
+          return;
+        }
+        $('vacioTodas').hidden = true;
+
+        solicitudes.forEach(s => {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + (s.service_name || s.nombre_servicio || '—') + '</td>' +
+            '<td>' + (s.event_type || '—') + '</td>' +
+            '<td>' + fechaLegible(s.event_date) + '</td>' +
+            '<td>' + badge(s.status) + '</td>' +
+            '<td>' + (s.admin_observations || '—') + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* ---------- Notificaciones ---------- */
+      async function cargarNotificaciones() {
+        const contenedor = $('listaNotificaciones');
+        contenedor.innerHTML = '<p class="estado-vacio">Cargando…</p>';
+
+        const result = await API.misNotificaciones();
+        const notificaciones = (result.data && result.data.notificaciones) || [];
+
+        contenedor.innerHTML = '';
+        if (!notificaciones.length) {
+          $('vacioNotificaciones').hidden = false;
+          return;
+        }
+        $('vacioNotificaciones').hidden = true;
+
+        notificaciones.forEach(n => {
+          const div = document.createElement('div');
+          div.className = 'notif-item' + (n.is_read ? '' : ' notif-item--nueva');
+          div.innerHTML =
+            '<div class="notif-icono">🔔</div>' +
+            '<div class="notif-cuerpo">' +
+              '<strong>' + (n.title || 'Notificación') + '</strong>' +
+              '<p>' + (n.body || '') + '</p>' +
+              '<time>' + fechaLegible(n.created_at) + '</time>' +
+            '</div>';
+          contenedor.appendChild(div);
+
+          if (!n.is_read && n.id) {
+            API.marcarNotificacionLeida(n.id).then(() => {
+              // Actualizar contador
+              const restantes = contenedor.querySelectorAll('.notif-item--nueva').length - 1;
+              $('contadorNotif').textContent = restantes > 0 ? '(' + restantes + ')' : '';
+            }).catch(() => {});
+          }
+        });
+      }
+
+      /* ---------- Perfil ---------- */
+      function cargarPerfilFormulario() {
+        if (!usuarioActual) return;
+        $('perfilNombre').value = usuarioActual.full_name || usuarioActual.nombre || '';
+        $('perfilEmail').value = usuarioActual.email || '';
+      }
+
+      $('formPerfil').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const aviso = $('avisoPerfil');
+        limpiarAvisoPanel(aviso);
+
+        const nombre = $('perfilNombre').value.trim();
+        if (!nombre) {
+          avisoPanel(aviso, 'El nombre no puede estar vacío.', 'error');
+          return;
+        }
+
+        const boton = $('btnGuardarPerfil');
+        boton.disabled = true;
+        boton.textContent = 'Guardando…';
+
+        const result = await API.actualizarPerfil(nombre);
+
+        boton.disabled = false;
+        boton.textContent = 'Guardar cambios';
+
+        if (result.success) {
+          usuarioActual.full_name = nombre;
+          $('nombreUsuario').textContent = nombre;
+          avisoPanel(aviso, 'Perfil actualizado correctamente.', 'ok');
+          avisar('Perfil guardado', 'ok');
+        } else {
+          avisoPanel(aviso, result.error || 'No se pudo guardar.', 'error');
+        }
+      });
+
+      /* ---------- Crear solicitud ---------- */
+      $('formSolicitud').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const aviso = $('avisoSolicitud');
+        limpiarAvisoPanel(aviso);
+
+        const select = $('solServicio');
+        const opcion = select.options[select.selectedIndex];
+        const servicioId = opcion ? opcion.value : '';
+        const sinId = opcion ? opcion.dataset.sinId === '1' : false;
+        const nombreServicio = opcion ? (opcion.dataset.nombre || opcion.textContent) : '';
+
+        const tipoEvento = $('solTipoEvento').value;
+        const fecha = $('solFecha').value;
+
+        if (!servicioId) {
+          avisoPanel(aviso, 'Selecciona un servicio.', 'error');
+          return;
+        }
+        if (!tipoEvento) {
+          avisoPanel(aviso, 'Selecciona el tipo de evento.', 'error');
+          return;
+        }
+        if (!fecha) {
+          avisoPanel(aviso, 'Elige la fecha del evento.', 'error');
+          return;
+        }
+
+        const datos = {
+          service_id: sinId ? null : servicioId,
+          event_type: tipoEvento,
+          event_date: fecha,
+          location: $('solLugar').value.trim() || null,
+          budget_range: $('solPresupuesto').value || null,
+          details: ($('solDetalles').value.trim() || '') +
+            (sinId ? ' [Servicio: ' + nombreServicio + ']' : '')
+        };
+
+        const boton = $('btnEnviarSolicitud');
+        boton.disabled = true;
+        boton.textContent = 'Enviando…';
+
+        const result = await API.crearSolicitud(datos);
+
+        boton.disabled = false;
+        boton.textContent = 'Enviar solicitud';
+
+        if (result.success) {
+          avisoPanel(aviso, '¡Solicitud enviada! Te contactaremos pronto.', 'ok');
+          avisar('Solicitud enviada correctamente', 'ok');
+          $('formSolicitud').reset();
+          setTimeout(() => mostrarVista('panel'), 1200);
+        } else if (result.offline) {
+          avisoPanel(aviso, 'Sin conexión: tu solicitud quedó guardada y se enviará automáticamente al reconectar.', 'info');
+          avisar('Guardada para enviar al reconectar', 'info');
+          $('formSolicitud').reset();
+        } else {
+          avisoPanel(aviso, result.error || 'No se pudo enviar la solicitud.', 'error');
+        }
+      });
+
+      /* ---------- Arranque ---------- */
+      (async function iniciar() {
+        await cargarPerfil();
+        mostrarVista('panel');
+        cargarServicios();
+      })();
+    })();
+  </script>
+</body>
+</html>
