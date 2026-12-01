@@ -1,0 +1,67 @@
+# ============================================================================
+# AMORA STUDIO - GitIgnore para Backend Node.js
+# ============================================================================
+
+# Dependencies
+node_modules/
+yarn-lock.txt
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Binary files
+.DS_Store
+.env.sensitive
+
+# Logs
+logs/
+*.log
+
+# Runtime output
+pids/
+*.pid
+*.seed
+
+# Base de datos local (modo SQLite)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# PM2 process manager dump
+dump/
+*.dump
+
+# Copy templates
+./public
+
+# Supabase related
+supabase/functions/**
+supabase/*/**
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Database migrations
+migrations/*.sql
+
+# Backend build
+dist/
+build/
+
+# Postman collections (si los hay)
+*.postman_collection.json
+postman_environment.json
+
+# ============================================================================
+# NOTAS:
+# - El archivo .env REAL debe estar en .gitignore para no subir credenciales
+# - .env.example SÍ se sube al repositorio para documentar las variables necesarias
+# - Las credenciales de Supabase (SUPABASE_SERVICE_ROLE_KEY) NUNCA deben commitearse
+# ============================================================================

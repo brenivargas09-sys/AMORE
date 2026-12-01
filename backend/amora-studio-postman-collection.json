@@ -1,0 +1,397 @@
+/* ============================================================================
+   POSTMAN COLLECTION: AMORA STUDIO API TESTS
+   ============================================================================
+
+   Esta colección contiene todas las pruebas necesarias para el reporte académico.
+   Importar en Postman para probar el backend.
+
+   Base URL: http://localhost:3000
+   ============================================================================ */
+
+const postmanCollection = {
+  "info": {
+    "name": "AMORA STUDIO API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.4.0/collection.json",
+    "description": "Colección de pruebas para el backend de AMORA STUDIO - Node.js + Express + Supabase",
+    "schemaVersion": "2.4.0",
+    "auth": "bearer",
+    "variable": [
+      {
+        "key": "base_url",
+        "value": "http://localhost:3000"
+      }
+    ]
+  },
+  "item": [
+    /* ========================================================================
+       AUTENTICACIÓN
+       ======================================================================== */
+
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Registro de nuevo usuario (POST /api/auth/signup)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": JSON.stringify({
+                "email": "usuario@test.com",
+                "password": "password123",
+                "full_name": "Usuario Test"
+              })
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/signup",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Inicio de sesión (POST /api/auth/login)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": JSON.stringify({
+                "email": "usuario@test.com",
+                "password": "password123"
+              })
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Obtener usuario actual (GET /api/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Cerrar sesión (POST /api/auth/logout)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+
+    /* ========================================================================
+       PERFIL
+       ======================================================================== */
+
+    {
+      "name": "Perfil",
+      "item": [
+        {
+          "name": "Consultar perfil (GET /api/profile)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar perfil (PUT /api/profile)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": JSON.stringify({
+                "full_name": "Nombre Actualizado"
+              })
+            },
+            "url": {
+              "raw": "{{base_url}}/api/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "profile"]
+            }
+          }
+        }
+      ]
+    },
+
+    /* ========================================================================
+       SOLICITUDES (Solicitudes de cotización)
+       ======================================================================== */
+
+    {
+      "name": "Solicitudes",
+      "item": [
+        {
+          "name": "Crear nueva solicitud (POST /api/requests)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": JSON.stringify({
+                "service_id": "uuid-servicio-ejemplo",
+                "event_type": "boda",
+                "event_date": "2025-12-15",
+                "location": "Cuernavaca, Morelos",
+                "budget_range": "30000 a 60000 MXN",
+                "details": "Boda al aire libre con 100 invitados, requiere decoración floral y coordinación"
+              })
+            },
+            "url": {
+              "raw": "{{base_url}}/api/requests",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests"]
+            }
+          }
+        },
+        {
+          "name": "Mis solicitudes (GET /api/requests)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/requests",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests"]
+            }
+          }
+        },
+        {
+          "name": "Cambiar estado solicitud (PATCH /api/requests/:id/state) - Admin",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": JSON.stringify({
+                "nuevo_estado": "aceptada",
+                "observaciones_admin": "Solicitud aprobada tras revisar viabilidad y disponibilidad"
+              })
+            },
+            "url": {
+              "raw": "{{base_url}}/api/requests/{{request_id}}/state",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests", "{{request_id}", "state"]
+            }
+          }
+        },
+        {
+          "name": "Todas las solicitudes admin (GET /api/requests/admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/requests/admin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "requests", "admin"]
+            }
+          }
+        }
+      ]
+    },
+
+    /* ========================================================================
+       CATÁLOGO DE SERVICIOS
+       ======================================================================== */
+
+    {
+      "name": "Catálogo de Servicios",
+      "item": [
+        {
+          "name": "Consultar servicios (GET /api/services)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/services",
+              "host": ["{{base_url}}"],
+              "path": ["api", "services"]
+            }
+          }
+        },
+        {
+          "name": "Crear nuevo servicio (POST /api/services) - Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": JSON.stringify({
+                "name": "Planificación y Coordinación Premium",
+                "description": "Planificación integral y coordinación de proveedores para bodas completas",
+                "category": "produccion",
+                "price_range": "48900+ MXN"
+              })
+            },
+            "url": {
+              "raw": "{{base_url}}/api/services",
+              "host": ["{{base_url}}"],
+              "path": ["api", "services"]
+            }
+          }
+        },
+        {
+          "name": "Toggle activo/desactivo (PATCH /api/services/:id) - Admin",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/services/{{service_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "services", "{{service_id}}"]
+            }
+          }
+        }
+      ]
+    },
+
+    /* ========================================================================
+       NOTIFICACIONES
+       ======================================================================== */
+
+    {
+      "name": "Notificaciones",
+      "item": [
+        {
+          "name": "Mis notificaciones (GET /api/notifications)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Marcar como leída (PATCH /api/notifications/:id/read)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/{{notification_id}}/read",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "{{notification_id}", "read"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+};
+
+// Export para que Postman lo pueda importar
+module.exports = postmanCollection;
