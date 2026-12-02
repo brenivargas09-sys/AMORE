@@ -1,10 +1,10 @@
 /* AMORA STUDIO · PWA OFFLINE-FIRST */
-const CACHE_NAME = 'amora-studio-cache-v58';
+const CACHE_NAME = 'amora-studio-cache-v59';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './qrcode.js', './amora-integral.js', './manifest.json',
   './invitacion.html', './invitacion.js', './music-player.js', './musica/piano-romantico.wav', './musica/vals-de-amor.wav', './musica/suave-recuerdo.wav', './musica/te-esperaba.m4a', './musica/todo-cambio.m4a', './musica/que-mas-puedo-pedir.m4a', './musica/banda-ms-solo-con-verte.mp4', './publica/index.html',
   './publica/estilos.css', './publica/styles.css', './publica/invitacion.html', './publica/invitacion.js',
-  './ejemplo-boda/index.html', './icons/favicon.png', './icons/icon-192.png',
+  './icons/favicon.png', './icons/icon-192.png',
   './icons/icon-512.png', './collage-boda.jpg',
   './login.html', './panel-cliente.html', './panel-admin.html', './cuenta.css', './cuenta-tema.js', './api-service.js',
   './fotos/foto-01.jpg', './fotos/foto-03.jpg', './fotos/foto-04.jpg',

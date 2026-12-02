@@ -13,7 +13,7 @@ Aplicación web progresiva de **AMORA STUDIO / AMORE** con su **API REST** (Node
 - `api-service.js`: cliente de API REST, JWT, caché local y cola offline.
 - `sw.js`: Service Worker v58 con caché `amora-studio-cache-v58`.
 - `manifest.json`: configuración PWA (iconos, colores, standalone).
-- `fotos/`, `musica/`, `tienda/`, `publica/`, `ejemplo-boda/`, `icons/`: recursos visuales y multimedia.
+- `fotos/`, `musica/`, `tienda/`, `publica/`, `icons/`: recursos visuales y multimedia.
 
 ### Backend / API (`backend/`)
 
