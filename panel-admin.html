@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8">
@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="AMORA STUDIO">
-  <title>AdministraciÃ³n Â· AMORA STUDIO</title>
+  <title>Administración · AMORA STUDIO</title>
   <meta name="theme-color" content="#352a35">
   <link rel="icon" href="icons/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -18,23 +18,23 @@
 </head>
 <body class="cuenta-pagina">
 
-  <div class="conexion-barra" id="barraConexion">En lÃ­nea</div>
+  <div class="conexion-barra" id="barraConexion">En línea</div>
 
   <header class="cuenta-header">
     <a class="cuenta-marca" href="index.html">
       <span class="cuenta-marca__monograma" aria-hidden="true">A</span>
-      <span>AMORA <em>STUDIO</em> Â· Admin</span>
+      <span>AMORA <em>STUDIO</em> · Admin</span>
     </a>
     <nav class="cuenta-nav">
       <a href="#" class="activo" data-vista="dashboard">Dashboard</a>
       <a href="#" data-vista="solicitudes">Solicitudes</a>
       <a href="#" data-vista="clientes">Clientes</a>
-      <a href="#" data-vista="catalogo">CatÃ¡logo</a>
+      <a href="#" data-vista="catalogo">Catálogo</a>
       <a href="index.html">Ir al sitio</a>
       <button class="tema-boton tema-boton--cuenta" id="btnTemaCuenta" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
-        <span id="iconoTemaCuenta" aria-hidden="true">â˜¾</span><span id="textoTemaCuenta">Modo oscuro</span>
+        <span id="iconoTemaCuenta" aria-hidden="true">☾</span><span id="textoTemaCuenta">Modo oscuro</span>
       </button>
-      <a href="#" class="peligro" id="btnSalir">Cerrar sesiÃ³n</a>
+      <a href="#" class="peligro" id="btnSalir">Cerrar sesión</a>
     </nav>
   </header>
 
@@ -42,7 +42,7 @@
 
     <!-- ============ VISTA: DASHBOARD ============ -->
     <section id="vistaDashboard">
-      <h1 class="panel-titulo">Panel de administraciÃ³n</h1>
+      <h1 class="panel-titulo">Panel de administración</h1>
       <p class="panel-sub">Resumen general de AMORA STUDIO.</p>
 
       <div class="panel-stats">
@@ -67,13 +67,13 @@
           <p class="stat-tarjeta__valor" id="statFinalizadas">0</p>
         </div>
         <div class="stat-tarjeta">
-          <p class="stat-tarjeta__etiqueta">Clientes Ãºnicos</p>
+          <p class="stat-tarjeta__etiqueta">Clientes únicos</p>
           <p class="stat-tarjeta__valor" id="statClientes">0</p>
         </div>
       </div>
 
       <div class="panel-bloque">
-        <h2 class="panel-bloque__titulo">Ãšltimas solicitudes</h2>
+        <h2 class="panel-bloque__titulo">Últimas solicitudes</h2>
         <div class="tabla-envoltura">
           <table class="tabla-cuenta" id="tablaUltimas">
             <thead>
@@ -88,13 +88,13 @@
             <tbody></tbody>
           </table>
         </div>
-        <p class="estado-vacio" id="vacioUltimas" hidden>No hay solicitudes todavÃ­a.</p>
+        <p class="estado-vacio" id="vacioUltimas" hidden>No hay solicitudes todavía.</p>
       </div>
     </section>
 
     <!-- ============ VISTA: SOLICITUDES ============ -->
     <section id="vistaSolicitudes" hidden>
-      <h1 class="panel-titulo">GestiÃ³n de solicitudes</h1>
+      <h1 class="panel-titulo">Gestión de solicitudes</h1>
       <p class="panel-sub">Revisa, acepta, rechaza o finaliza las solicitudes de los clientes.</p>
 
       <div class="panel-bloque">
@@ -111,7 +111,7 @@
           </div>
           <div class="campo-cuenta">
             <label for="filtroBuscar">Buscar cliente</label>
-            <input id="filtroBuscar" type="text" placeholder="Nombre o correoâ€¦">
+            <input id="filtroBuscar" type="text" placeholder="Nombre o correo…">
           </div>
         </div>
 
@@ -150,20 +150,20 @@
                 <th>Cliente</th>
                 <th>Correo</th>
                 <th>Solicitudes</th>
-                <th>Ãšltima solicitud</th>
+                <th>Última solicitud</th>
                 <th>Registro</th>
               </tr>
             </thead>
             <tbody></tbody>
           </table>
         </div>
-        <p class="estado-vacio" id="vacioClientes" hidden>No hay clientes registrados todavÃ­a.</p>
+        <p class="estado-vacio" id="vacioClientes" hidden>No hay clientes registrados todavía.</p>
       </div>
     </section>
 
-    <!-- ============ VISTA: CATÃLOGO ============ -->
+    <!-- ============ VISTA: CATÁLOGO ============ -->
     <section id="vistaCatalogo" hidden>
-      <h1 class="panel-titulo">CatÃ¡logo de servicios</h1>
+      <h1 class="panel-titulo">Catálogo de servicios</h1>
       <p class="panel-sub">Administra los servicios que aparecen en el sitio.</p>
 
       <div class="panel-bloque">
@@ -171,18 +171,18 @@
         <form id="formServicio">
           <div class="campo-cuenta">
             <label for="servNombre">Nombre *</label>
-            <input id="servNombre" type="text" maxlength="80" required placeholder="Ej. PlaneaciÃ³n integral">
+            <input id="servNombre" type="text" maxlength="80" required placeholder="Ej. Planeación integral">
           </div>
           <div class="campo-cuenta">
-            <label for="servDescripcion">DescripciÃ³n</label>
-            <textarea id="servDescripcion" rows="2" maxlength="300" placeholder="Breve descripciÃ³n del servicio"></textarea>
+            <label for="servDescripcion">Descripción</label>
+            <textarea id="servDescripcion" rows="2" maxlength="300" placeholder="Breve descripción del servicio"></textarea>
           </div>
           <div class="fila-formulario">
             <div class="campo-cuenta">
-              <label for="servCategoria">CategorÃ­a</label>
+              <label for="servCategoria">Categoría</label>
               <select id="servCategoria">
-                <option value="produccion">ProducciÃ³n</option>
-                <option value="diseno">DiseÃ±o</option>
+                <option value="produccion">Producción</option>
+                <option value="diseno">Diseño</option>
                 <option value="foto-video">Foto y video</option>
                 <option value="invitaciones">Invitaciones</option>
                 <option value="recuerdos">Recuerdos</option>
@@ -193,7 +193,7 @@
               <input id="servPrecio" type="text" maxlength="40" placeholder="Ej. 14900-27900">
             </div>
           </div>
-          <button class="boton-cuenta" type="submit" id="btnCrearServicio">AÃ±adir servicio</button>
+          <button class="boton-cuenta" type="submit" id="btnCrearServicio">Añadir servicio</button>
         </form>
         <div class="cuenta-aviso" id="avisoServicio" role="alert"></div>
       </div>
@@ -205,7 +205,7 @@
             <thead>
               <tr>
                 <th>Nombre</th>
-                <th>CategorÃ­a</th>
+                <th>Categoría</th>
                 <th>Precio</th>
                 <th>Estado</th>
                 <th>Acciones</th>
@@ -214,7 +214,7 @@
             <tbody></tbody>
           </table>
         </div>
-        <p class="estado-vacio" id="vacioServicios" hidden>No hay servicios en el catÃ¡logo.</p>
+        <p class="estado-vacio" id="vacioServicios" hidden>No hay servicios en el catálogo.</p>
       </div>
     </section>
 
@@ -230,7 +230,7 @@
       const $ = (id) => document.getElementById(id);
       const API = window.AMORA_API;
 
-      /* ---------- SesiÃ³n y rol ---------- */
+      /* ---------- Sesión y rol ---------- */
       const token = API.obtenerToken();
       if (!token) {
         window.location.href = 'login.html';
@@ -259,14 +259,14 @@
         el.textContent = '';
       }
 
-      /* ---------- ConexiÃ³n ---------- */
+      /* ---------- Conexión ---------- */
       function actualizarConexion() {
         const barra = $('barraConexion');
         if (navigator.onLine) {
-          barra.textContent = 'En lÃ­nea Â· conectado al servidor';
+          barra.textContent = 'En línea · conectado al servidor';
           barra.classList.remove('offline');
         } else {
-          barra.textContent = 'Sin conexiÃ³n Â· el panel requiere conexiÃ³n';
+          barra.textContent = 'Sin conexión · el panel requiere conexión';
           barra.classList.add('offline');
         }
       }
@@ -276,9 +276,9 @@
 
       /* ---------- Utilidades ---------- */
       function fechaLegible(valor) {
-        if (!valor) return 'â€”';
+        if (!valor) return '—';
         const d = new Date(valor + (String(valor).length === 10 ? 'T12:00:00' : ''));
-        if (Number.isNaN(d.getTime())) return 'â€”';
+        if (Number.isNaN(d.getTime())) return '—';
         try {
           return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
         } catch (e) {
@@ -343,7 +343,7 @@
         window.location.href = 'index.html';
       });
 
-      /* ---------- CachÃ© de solicitudes ---------- */
+      /* ---------- Caché de solicitudes ---------- */
       let solicitudesCache = [];
 
       async function obtenerSolicitudes(force) {
@@ -379,9 +379,9 @@
         ultimas.forEach(s => {
           const tr = document.createElement('tr');
           tr.innerHTML =
-            '<td>' + escapar(s.cliente_nombre || 'â€”') + '</td>' +
-            '<td>' + escapar(s.servicio_nombre || 'â€”') + '</td>' +
-            '<td>' + escapar(s.event_type || 'â€”') + '</td>' +
+            '<td>' + escapar(s.cliente_nombre || '—') + '</td>' +
+            '<td>' + escapar(s.servicio_nombre || '—') + '</td>' +
+            '<td>' + escapar(s.event_type || '—') + '</td>' +
             '<td>' + fechaLegible(s.event_date) + '</td>' +
             '<td>' + badge(s.status) + '</td>';
           tbody.appendChild(tr);
@@ -391,7 +391,7 @@
       /* ---------- Solicitudes ---------- */
       async function cargarSolicitudes() {
         const tbody = $('tablaSolicitudes').querySelector('tbody');
-        tbody.innerHTML = '<tr><td colspan="8">Cargandoâ€¦</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8">Cargando…</td></tr>';
 
         const solicitudes = await obtenerSolicitudes(true);
         const estadoFiltro = $('filtroEstado').value;
@@ -415,12 +415,12 @@
           const tr = document.createElement('tr');
           const estado = claseEstado(s.status);
           tr.innerHTML =
-            '<td>' + escapar(s.cliente_nombre || 'â€”') + '</td>' +
-            '<td>' + escapar(s.cliente_email || 'â€”') + '</td>' +
-            '<td>' + escapar(s.servicio_nombre || 'â€”') + '</td>' +
-            '<td>' + escapar(s.event_type || 'â€”') + '</td>' +
+            '<td>' + escapar(s.cliente_nombre || '—') + '</td>' +
+            '<td>' + escapar(s.cliente_email || '—') + '</td>' +
+            '<td>' + escapar(s.servicio_nombre || '—') + '</td>' +
+            '<td>' + escapar(s.event_type || '—') + '</td>' +
             '<td>' + fechaLegible(s.event_date) + '</td>' +
-            '<td>' + escapar(s.budget_range || 'â€”') + '</td>' +
+            '<td>' + escapar(s.budget_range || '—') + '</td>' +
             '<td>' + badge(s.status) + '</td>' +
             '<td><div class="acciones-fila">' +
               (estado !== 'aceptada' ? '<button class="boton-mini boton-mini--ok" data-id="' + escapar(s.id) + '" data-nuevo="aceptada">Aceptar</button>' : '') +
@@ -441,7 +441,7 @@
               }
 
               btn.disabled = true;
-              btn.textContent = 'â€¦';
+              btn.textContent = '…';
 
               const result = await API.cambiarEstadoSolicitud(id, nuevo, obs);
 
@@ -471,7 +471,7 @@
       /* ---------- Clientes ---------- */
       async function cargarClientes() {
         const tbody = $('tablaClientes').querySelector('tbody');
-        tbody.innerHTML = '<tr><td colspan="5">Cargandoâ€¦</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5">Cargando…</td></tr>';
 
         const result = await API.clientesAdmin();
         const clientes = (result.data && result.data.clientes) || [];
@@ -486,8 +486,8 @@
         clientes.forEach(c => {
           const tr = document.createElement('tr');
           tr.innerHTML =
-            '<td>' + escapar(c.full_name || 'â€”') + '</td>' +
-            '<td>' + escapar(c.email || 'â€”') + '</td>' +
+            '<td>' + escapar(c.full_name || '—') + '</td>' +
+            '<td>' + escapar(c.email || '—') + '</td>' +
             '<td>' + escapar(c.total_solicitudes == null ? 0 : c.total_solicitudes) + '</td>' +
             '<td>' + fechaLegible(c.ultima_solicitud) + '</td>' +
             '<td>' + fechaLegible(c.created_at) + '</td>';
@@ -495,10 +495,10 @@
         });
       }
 
-      /* ---------- CatÃ¡logo ---------- */
+      /* ---------- Catálogo ---------- */
       async function cargarCatalogo() {
         const tbody = $('tablaServicios').querySelector('tbody');
-        tbody.innerHTML = '<tr><td colspan="5">Cargandoâ€¦</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5">Cargando…</td></tr>';
 
         const result = await API.todosServiciosAdmin();
         const servicios = (result.data && result.data.servicios) || [];
@@ -515,8 +515,8 @@
           const activo = s.is_active !== false;
           tr.innerHTML =
             '<td>' + escapar(s.name) + '</td>' +
-            '<td>' + escapar(s.category || 'â€”') + '</td>' +
-            '<td>' + escapar(s.price_range || 'â€”') + '</td>' +
+            '<td>' + escapar(s.category || '—') + '</td>' +
+            '<td>' + escapar(s.price_range || '—') + '</td>' +
             '<td><span class="badge-estado ' + (activo ? 'badge-estado--aceptada' : 'badge-estado--rechazada') + '">' + (activo ? 'Activo' : 'Inactivo') + '</span></td>' +
             '<td><button class="boton-mini" data-toggle="' + escapar(s.id) + '">' + (activo ? 'Desactivar' : 'Activar') + '</button></td>';
 
@@ -550,7 +550,7 @@
 
         const boton = $('btnCrearServicio');
         boton.disabled = true;
-        boton.textContent = 'Creandoâ€¦';
+        boton.textContent = 'Creando…';
 
         const result = await API.crearServicio({
           name: nombre,
@@ -560,11 +560,11 @@
         });
 
         boton.disabled = false;
-        boton.textContent = 'AÃ±adir servicio';
+        boton.textContent = 'Añadir servicio';
 
         if (result.success) {
           avisoPanel(aviso, 'Servicio creado correctamente.', 'ok');
-          avisar('Servicio aÃ±adido', 'ok');
+          avisar('Servicio añadido', 'ok');
           $('formServicio').reset();
           cargarCatalogo();
         } else {

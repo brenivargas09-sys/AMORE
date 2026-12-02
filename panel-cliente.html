@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8">
@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="AMORA STUDIO">
-  <title>Mi panel Â· AMORA STUDIO</title>
+  <title>Mi panel · AMORA STUDIO</title>
   <meta name="theme-color" content="#352a35">
   <link rel="icon" href="icons/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -18,7 +18,7 @@
 </head>
 <body class="cuenta-pagina">
 
-  <div class="conexion-barra" id="barraConexion">En lÃ­nea</div>
+  <div class="conexion-barra" id="barraConexion">En línea</div>
 
   <header class="cuenta-header">
     <a class="cuenta-marca" href="index.html">
@@ -28,15 +28,15 @@
     <nav class="cuenta-nav">
       <a href="#" class="activo" data-vista="panel">Mi panel</a>
       <a href="#" data-vista="solicitud">Nueva solicitud</a>
-      <a href="#" data-vista="catalogo">CatÃ¡logo</a>
+      <a href="#" data-vista="catalogo">Catálogo</a>
       <a href="#" data-vista="misSolicitudes">Mis solicitudes</a>
       <a href="#" data-vista="notificaciones">Notificaciones <span id="contadorNotif"></span></a>
       <a href="#" data-vista="perfil">Mi perfil</a>
       <a href="index.html">Ir al sitio</a>
       <button class="tema-boton tema-boton--cuenta" id="btnTemaCuenta" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
-        <span id="iconoTemaCuenta" aria-hidden="true">â˜¾</span><span id="textoTemaCuenta">Modo oscuro</span>
+        <span id="iconoTemaCuenta" aria-hidden="true">☾</span><span id="textoTemaCuenta">Modo oscuro</span>
       </button>
-      <a href="#" class="peligro" id="btnSalir">Cerrar sesiÃ³n</a>
+      <a href="#" class="peligro" id="btnSalir">Cerrar sesión</a>
     </nav>
   </header>
 
@@ -44,7 +44,7 @@
 
     <!-- ============ VISTA: PANEL ============ -->
     <section id="vistaPanel">
-      <h1 class="panel-titulo">Hola, <span id="nombreUsuario">cliente</span> ðŸ‘‹</h1>
+      <h1 class="panel-titulo">Hola, <span id="nombreUsuario">cliente</span> 👋</h1>
       <p class="panel-sub">Este es el resumen de tu evento con AMORA STUDIO.</p>
 
       <div class="panel-stats">
@@ -87,32 +87,32 @@
             <tbody></tbody>
           </table>
         </div>
-        <p class="estado-vacio" id="vacioRecientes" hidden>AÃºn no tienes solicitudes. Â¡Crea la primera!</p>
+        <p class="estado-vacio" id="vacioRecientes" hidden>Aún no tienes solicitudes. ¡Crea la primera!</p>
       </div>
     </section>
 
     <!-- ============ VISTA: NUEVA SOLICITUD ============ -->
     <section id="vistaSolicitud" hidden>
-      <h1 class="panel-titulo">Nueva solicitud de cotizaciÃ³n</h1>
-      <p class="panel-sub">CuÃ©ntanos sobre tu evento y te contactaremos con una propuesta.</p>
+      <h1 class="panel-titulo">Nueva solicitud de cotización</h1>
+      <p class="panel-sub">Cuéntanos sobre tu evento y te contactaremos con una propuesta.</p>
 
       <div class="panel-bloque">
         <form id="formSolicitud">
           <div class="campo-cuenta">
-            <label for="solServicio">Servicio de interÃ©s *</label>
+            <label for="solServicio">Servicio de interés *</label>
             <select id="solServicio" required>
-              <option value="">Selecciona un servicioâ€¦</option>
+              <option value="">Selecciona un servicio…</option>
             </select>
           </div>
 
           <div class="campo-cuenta">
             <label for="solTipoEvento">Tipo de evento *</label>
             <select id="solTipoEvento" required>
-              <option value="">Seleccionaâ€¦</option>
+              <option value="">Selecciona…</option>
               <option value="boda">Boda</option>
               <option value="compromiso">Compromiso</option>
               <option value="aniversario">Aniversario</option>
-              <option value="celebracion_especial">CelebraciÃ³n especial</option>
+              <option value="celebracion_especial">Celebración especial</option>
               <option value="otro">Otro</option>
             </select>
           </div>
@@ -124,7 +124,7 @@
 
           <div class="campo-cuenta">
             <label for="solLugar">Lugar</label>
-            <input id="solLugar" type="text" maxlength="120" placeholder="Ej. JardÃ­n Los Ãlamos, Cuernavaca">
+            <input id="solLugar" type="text" maxlength="120" placeholder="Ej. Jardín Los Álamos, Cuernavaca">
           </div>
 
           <div class="campo-cuenta">
@@ -135,13 +135,13 @@
               <option value="30k_a_60k">$30,000 a $60,000</option>
               <option value="60k_a_100k">$60,000 a $100,000</option>
               <option value="100k_a_200k">$100,000 a $200,000</option>
-              <option value="mas_200k">MÃ¡s de $200,000</option>
+              <option value="mas_200k">Más de $200,000</option>
             </select>
           </div>
 
           <div class="campo-cuenta">
             <label for="solDetalles">Detalles del evento</label>
-            <textarea id="solDetalles" rows="4" maxlength="1000" placeholder="CuÃ©ntanos quÃ© tienes en mente: nÃºmero de invitados, estilo, coloresâ€¦"></textarea>
+            <textarea id="solDetalles" rows="4" maxlength="1000" placeholder="Cuéntanos qué tienes en mente: número de invitados, estilo, colores…"></textarea>
           </div>
 
           <button class="boton-cuenta" type="submit" id="btnEnviarSolicitud">Enviar solicitud</button>
@@ -150,10 +150,10 @@
       </div>
     </section>
 
-    <!-- ============ VISTA: CATÃLOGO ============ -->
+    <!-- ============ VISTA: CATÁLOGO ============ -->
     <section id="vistaCatalogo" hidden>
-      <h1 class="panel-titulo">CatÃ¡logo de servicios</h1>
-      <p class="panel-sub">Conoce las experiencias que AMORA STUDIO puede crear para tu celebraciÃ³n.</p>
+      <h1 class="panel-titulo">Catálogo de servicios</h1>
+      <p class="panel-sub">Conoce las experiencias que AMORA STUDIO puede crear para tu celebración.</p>
       <div class="panel-bloque">
         <div class="catalogo-cuenta" id="listaCatalogo"></div>
         <p class="estado-vacio" id="vacioCatalogo" hidden>No hay servicios disponibles por ahora.</p>
@@ -186,7 +186,7 @@
     <!-- ============ VISTA: NOTIFICACIONES ============ -->
     <section id="vistaNotificaciones" hidden>
       <h1 class="panel-titulo">Notificaciones</h1>
-      <p class="panel-sub">AquÃ­ verÃ¡s los cambios de estado de tus solicitudes.</p>
+      <p class="panel-sub">Aquí verás los cambios de estado de tus solicitudes.</p>
       <div class="panel-bloque">
         <div id="listaNotificaciones"></div>
         <p class="estado-vacio" id="vacioNotificaciones" hidden>No tienes notificaciones por ahora.</p>
@@ -204,7 +204,7 @@
             <input id="perfilNombre" type="text" maxlength="80" required>
           </div>
           <div class="campo-cuenta">
-            <label>Correo electrÃ³nico</label>
+            <label>Correo electrónico</label>
             <input id="perfilEmail" type="email" disabled>
           </div>
           <button class="boton-cuenta" type="submit" id="btnGuardarPerfil">Guardar cambios</button>
@@ -225,7 +225,7 @@
       const $ = (id) => document.getElementById(id);
       const API = window.AMORA_API;
 
-      /* ---------- SesiÃ³n ---------- */
+      /* ---------- Sesión ---------- */
       const token = API.obtenerToken();
       if (!token) {
         window.location.href = 'login.html';
@@ -254,14 +254,14 @@
         el.textContent = '';
       }
 
-      /* ---------- ConexiÃ³n ---------- */
+      /* ---------- Conexión ---------- */
       function actualizarConexion() {
         const barra = $('barraConexion');
         if (navigator.onLine) {
-          barra.textContent = 'En lÃ­nea Â· tus solicitudes se envÃ­an al servidor';
+          barra.textContent = 'En línea · tus solicitudes se envían al servidor';
           barra.classList.remove('offline');
         } else {
-          barra.textContent = 'Sin conexiÃ³n Â· las solicitudes se guardarÃ¡n y enviarÃ¡n al reconectar';
+          barra.textContent = 'Sin conexión · las solicitudes se guardarán y enviarán al reconectar';
           barra.classList.add('offline');
         }
       }
@@ -271,9 +271,9 @@
 
       /* ---------- Utilidades ---------- */
       function fechaLegible(valor) {
-        if (!valor) return 'â€”';
+        if (!valor) return '—';
         const d = new Date(valor + (String(valor).length === 10 ? 'T12:00:00' : ''));
-        if (Number.isNaN(d.getTime())) return 'â€”';
+        if (Number.isNaN(d.getTime())) return '—';
         try {
           return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
         } catch (e) {
@@ -356,7 +356,7 @@
           const nombre = usuarioActual.full_name || usuarioActual.nombre || 'cliente';
           $('nombreUsuario').textContent = nombre;
         } else if (!result.offline) {
-          // SesiÃ³n invÃ¡lida
+          // Sesión inválida
           API.logout();
           window.location.href = 'login.html';
         }
@@ -368,7 +368,7 @@
         const select = $('solServicio');
         if (select.dataset.cargado === '1') return;
 
-        select.innerHTML = '<option value="">Cargando serviciosâ€¦</option>';
+        select.innerHTML = '<option value="">Cargando servicios…</option>';
         const result = await API.consultarServicios();
 
         const servicios = Array.isArray(result.data)
@@ -377,16 +377,16 @@
 
         // Si no hay servicios en la BD, usar los del sitio
         const serviciosFallback = [
-          { id: null, name: 'PlaneaciÃ³n integral', category: 'produccion' },
-          { id: null, name: 'DiseÃ±o y decoraciÃ³n', category: 'diseno' },
+          { id: null, name: 'Planeación integral', category: 'produccion' },
+          { id: null, name: 'Diseño y decoración', category: 'diseno' },
           { id: null, name: 'Foto y video', category: 'foto-video' },
           { id: null, name: 'Invitaciones digitales', category: 'invitaciones' },
-          { id: null, name: 'Ãlbum de recuerdos digital', category: 'recuerdos' }
+          { id: null, name: 'Álbum de recuerdos digital', category: 'recuerdos' }
         ];
 
         serviciosCargados = servicios.length ? servicios : serviciosFallback;
 
-        select.innerHTML = '<option value="">Selecciona un servicioâ€¦</option>';
+        select.innerHTML = '<option value="">Selecciona un servicio…</option>';
         serviciosCargados.forEach((s, i) => {
           const opt = document.createElement('option');
           opt.value = s.id || ('fallback-' + i);
@@ -400,10 +400,10 @@
         select.dataset.cargado = result.offline ? '0' : '1';
       }
 
-      /* ---------- CatÃ¡logo informativo ---------- */
+      /* ---------- Catálogo informativo ---------- */
       async function cargarCatalogoCliente() {
         const contenedor = $('listaCatalogo');
-        contenedor.innerHTML = '<p class="estado-vacio">Cargando catÃ¡logoâ€¦</p>';
+        contenedor.innerHTML = '<p class="estado-vacio">Cargando catálogo…</p>';
 
         const result = await API.consultarServicios();
         const servicios = Array.isArray(result.data)
@@ -425,7 +425,7 @@
             '<p>' + escapar(s.description || 'Consulta los detalles con nuestro equipo.') + '</p>' +
             '<p class="catalogo-item__meta">' +
               escapar(s.category || 'servicio') +
-              (s.price_range ? ' Â· ' + escapar(s.price_range) : '') +
+              (s.price_range ? ' · ' + escapar(s.price_range) : '') +
             '</p>' +
             '<button class="boton-mini" type="button">Solicitar este servicio</button>';
 
@@ -461,7 +461,7 @@
         $('statNotifs').textContent = sinLeer;
         $('contadorNotif').textContent = sinLeer > 0 ? '(' + sinLeer + ')' : '';
 
-        // Tabla recientes (mÃ¡x 5)
+        // Tabla recientes (máx 5)
         const tbody = $('tablaRecientes').querySelector('tbody');
         tbody.innerHTML = '';
         const recientes = solicitudes.slice(0, 5);
@@ -473,8 +473,8 @@
           recientes.forEach(s => {
             const tr = document.createElement('tr');
             tr.innerHTML =
-              '<td>' + (s.service_name || s.nombre_servicio || s.event_type || 'â€”') + '</td>' +
-              '<td>' + (s.event_type || 'â€”') + '</td>' +
+              '<td>' + (s.service_name || s.nombre_servicio || s.event_type || '—') + '</td>' +
+              '<td>' + (s.event_type || '—') + '</td>' +
               '<td>' + fechaLegible(s.event_date || s.created_at) + '</td>' +
               '<td>' + badge(s.status) + '</td>';
             tbody.appendChild(tr);
@@ -485,7 +485,7 @@
       /* ---------- Todas las solicitudes ---------- */
       async function cargarTodasSolicitudes() {
         const tbody = $('tablaTodas').querySelector('tbody');
-        tbody.innerHTML = '<tr><td colspan="5">Cargandoâ€¦</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5">Cargando…</td></tr>';
 
         const result = await API.misSolicitudes();
         const solicitudes = (result.data && result.data.solicitudes) || [];
@@ -500,11 +500,11 @@
         solicitudes.forEach(s => {
           const tr = document.createElement('tr');
           tr.innerHTML =
-            '<td>' + (s.service_name || s.nombre_servicio || 'â€”') + '</td>' +
-            '<td>' + (s.event_type || 'â€”') + '</td>' +
+            '<td>' + (s.service_name || s.nombre_servicio || '—') + '</td>' +
+            '<td>' + (s.event_type || '—') + '</td>' +
             '<td>' + fechaLegible(s.event_date) + '</td>' +
             '<td>' + badge(s.status) + '</td>' +
-            '<td>' + (s.admin_observations || 'â€”') + '</td>';
+            '<td>' + (s.admin_observations || '—') + '</td>';
           tbody.appendChild(tr);
         });
       }
@@ -512,7 +512,7 @@
       /* ---------- Notificaciones ---------- */
       async function cargarNotificaciones() {
         const contenedor = $('listaNotificaciones');
-        contenedor.innerHTML = '<p class="estado-vacio">Cargandoâ€¦</p>';
+        contenedor.innerHTML = '<p class="estado-vacio">Cargando…</p>';
 
         const result = await API.misNotificaciones();
         const notificaciones = (result.data && result.data.notificaciones) || [];
@@ -528,9 +528,9 @@
           const div = document.createElement('div');
           div.className = 'notif-item' + (n.is_read ? '' : ' notif-item--nueva');
           div.innerHTML =
-            '<div class="notif-icono">ðŸ””</div>' +
+            '<div class="notif-icono">🔔</div>' +
             '<div class="notif-cuerpo">' +
-              '<strong>' + (n.title || 'NotificaciÃ³n') + '</strong>' +
+              '<strong>' + (n.title || 'Notificación') + '</strong>' +
               '<p>' + (n.body || '') + '</p>' +
               '<time>' + fechaLegible(n.created_at) + '</time>' +
             '</div>';
@@ -560,13 +560,13 @@
 
         const nombre = $('perfilNombre').value.trim();
         if (!nombre) {
-          avisoPanel(aviso, 'El nombre no puede estar vacÃ­o.', 'error');
+          avisoPanel(aviso, 'El nombre no puede estar vacío.', 'error');
           return;
         }
 
         const boton = $('btnGuardarPerfil');
         boton.disabled = true;
-        boton.textContent = 'Guardandoâ€¦';
+        boton.textContent = 'Guardando…';
 
         const result = await API.actualizarPerfil(nombre);
 
@@ -623,7 +623,7 @@
 
         const boton = $('btnEnviarSolicitud');
         boton.disabled = true;
-        boton.textContent = 'Enviandoâ€¦';
+        boton.textContent = 'Enviando…';
 
         const result = await API.crearSolicitud(datos);
 
@@ -631,12 +631,12 @@
         boton.textContent = 'Enviar solicitud';
 
         if (result.success) {
-          avisoPanel(aviso, 'Â¡Solicitud enviada! Te contactaremos pronto.', 'ok');
+          avisoPanel(aviso, '¡Solicitud enviada! Te contactaremos pronto.', 'ok');
           avisar('Solicitud enviada correctamente', 'ok');
           $('formSolicitud').reset();
           setTimeout(() => mostrarVista('panel'), 1200);
         } else if (result.offline) {
-          avisoPanel(aviso, 'Sin conexiÃ³n: tu solicitud quedÃ³ guardada y se enviarÃ¡ automÃ¡ticamente al reconectar.', 'info');
+          avisoPanel(aviso, 'Sin conexión: tu solicitud quedó guardada y se enviará automáticamente al reconectar.', 'info');
           avisar('Guardada para enviar al reconectar', 'info');
           $('formSolicitud').reset();
         } else {

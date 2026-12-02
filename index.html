@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMORA STUDIO | Bodas, diseÃ±o y experiencias memorables</title>
-  <meta name="description" content="AMORA STUDIO crea experiencias para bodas: planeaciÃ³n, diseÃ±o, decoraciÃ³n y recuerdos digitales. Momentos Ãºnicos, recuerdos eternos.">
+  <title>AMORA STUDIO | Bodas, diseño y experiencias memorables</title>
+  <meta name="description" content="AMORA STUDIO crea experiencias para bodas: planeación, diseño, decoración y recuerdos digitales. Momentos únicos, recuerdos eternos.">
   <meta name="theme-color" content="#352a35">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,8 +17,8 @@
   <noscript><style>.splash-amora{display:none!important}</style></noscript>
 
   <script>
-    /* Evita que la portada de acceso parpadee si la sesiÃ³n ya estÃ¡ iniciada. */
-    // Sitio pÃºblico: el catÃ¡logo y los servicios se muestran sin pedir acceso.
+    /* Evita que la portada de acceso parpadee si la sesión ya está iniciada. */
+    // Sitio público: el catálogo y los servicios se muestran sin pedir acceso.
     document.documentElement.classList.add('sesion-iniciada');
     /* Aplica el tema guardado antes de pintar para evitar destellos. */
     try { if (localStorage.getItem('amora-tema') === 'oscuro') document.documentElement.setAttribute('data-tema', 'oscuro'); } catch (error) {}
@@ -27,35 +27,35 @@
 <body>
 
   <!-- ==================================================================
-       SPLASH DE BIENVENIDA Â· se muestra una vez por sesiÃ³n
+       SPLASH DE BIENVENIDA · se muestra una vez por sesión
        ================================================================== -->
   <div class="splash-amora" id="splashAmora" role="status" aria-live="polite" aria-label="Cargando AMORA STUDIO">
     <div class="splash-amora__interior">
       <span class="splash-amora__monograma" aria-hidden="true">A</span>
       <p class="splash-amora__marca">AMORA <em>STUDIO</em></p>
-      <p class="splash-amora__lema">Momentos Ãºnicos, recuerdos eternos.</p>
+      <p class="splash-amora__lema">Momentos únicos, recuerdos eternos.</p>
       <span class="splash-amora__linea" aria-hidden="true"><i></i></span>
     </div>
   </div>
 
   <!-- ==================================================================
-       BLOQUE A Â· ACCESO PRIVADO (se cierra al entrar)
+       BLOQUE A · ACCESO PRIVADO (se cierra al entrar)
        ================================================================== -->
   <div class="acceso" id="accesoOverlay" role="dialog" aria-modal="true"
        aria-labelledby="accesoTitulo" aria-describedby="accesoTexto">
     <div class="acceso__destellos" aria-hidden="true">
-      <span>â™¥</span><span>âœ¦</span><span>â¦</span><span>âœ§</span><span>â™¥</span>
+      <span>♥</span><span>✦</span><span>❦</span><span>✧</span><span>♥</span>
     </div>
 
     <div class="acceso__tarjeta">
       <p class="acceso__sobre">Bienvenido a AMORA STUDIO</p>
 
-      <div class="acceso__monograma" aria-hidden="true">C Â· B</div>
+      <div class="acceso__monograma" aria-hidden="true">C · B</div>
 
-      <h2 class="acceso__titulo" id="accesoTitulo">AMORA STUDIO</h2><p class="acceso__tagline">Momentos Ãºnicos, recuerdos eternos.</p>
+      <h2 class="acceso__titulo" id="accesoTitulo">AMORA STUDIO</h2><p class="acceso__tagline">Momentos únicos, recuerdos eternos.</p>
 
       <p class="acceso__texto" id="accesoTexto">
-        Explora nuestros servicios y experiencias digitales para organizar, celebrar y conservar los momentos mÃ¡s importantes de tu boda.
+        Explora nuestros servicios y experiencias digitales para organizar, celebrar y conservar los momentos más importantes de tu boda.
       </p>
 
       <form class="acceso__form" id="formAccesoInvitado" novalidate>
@@ -73,58 +73,58 @@
       </button>
 
       <p class="acceso__nota">
-        ðŸ”’ Tus recuerdos y tus cartas se guardan en este dispositivo.
+        🔒 Tus recuerdos y tus cartas se guardan en este dispositivo.
       </p>
     </div>
   </div>
 
   <!-- ==================================================================
-       BLOQUE B Â· AYUDAS FIJAS DE PÃGINA
+       BLOQUE B · AYUDAS FIJAS DE PÁGINA
        ================================================================== -->
-  <div class="estado-conexion" id="estadoConexion" role="status" aria-live="polite"><span class="estado-conexion__punto"></span><span id="estadoConexionTexto">Preparando experiencia sin conexiÃ³nâ€¦</span></div>
+  <div class="estado-conexion" id="estadoConexion" role="status" aria-live="polite"><span class="estado-conexion__punto"></span><span id="estadoConexionTexto">Preparando experiencia sin conexión…</span></div>
   <div class="progreso-lectura" aria-hidden="true"><span id="progresoLectura"></span></div>
 
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <!-- ==================================================================
-       BLOQUE C1 Â· BANDA DE ANUNCIOS CORPORATIVA
+       BLOQUE C1 · BANDA DE ANUNCIOS CORPORATIVA
        ================================================================== -->
-  <div class="banda-anuncios" id="editaBanda" aria-label="InformaciÃ³n de la empresa">
-    AMORA STUDIO &nbsp;Â·&nbsp; PLANEACIÃ“N Y DISEÃ‘O DE BODAS &nbsp;Â·&nbsp; MOMENTOS ÃšNICOS, RECUERDOS ETERNOS
+  <div class="banda-anuncios" id="editaBanda" aria-label="Información de la empresa">
+    AMORA STUDIO &nbsp;·&nbsp; PLANEACIÓN Y DISEÑO DE BODAS &nbsp;·&nbsp; MOMENTOS ÚNICOS, RECUERDOS ETERNOS
   </div>
 
   <!-- ==================================================================
-       BLOQUE C2 Â· PORTADA DEL ESTUDIO (al estilo directorio de empresa)
+       BLOQUE C2 · PORTADA DEL ESTUDIO (al estilo directorio de empresa)
        ================================================================== -->
   <header class="invitacion" id="inicio">
-    <p class="sobre" id="editaSobre">ESTUDIO CREATIVO DE BODAS Â· PLANEACIÃ“N Â· DISEÃ‘O Â· PRODUCCIÃ“N</p>
+    <p class="sobre" id="editaSobre">ESTUDIO CREATIVO DE BODAS · PLANEACIÓN · DISEÑO · PRODUCCIÓN</p>
 
-    <p class="hero-kicker" id="editaKicker">PLANEACIÃ“N DE BODAS Â· DISEÃ‘O Â· EXPERIENCIAS</p><h1 id="editaTitulo"><span id="editaTitulo1">Momentos Ãºnicos,</span><br><em id="editaTitulo2">recuerdos eternos.</em></h1>
+    <p class="hero-kicker" id="editaKicker">PLANEACIÓN DE BODAS · DISEÑO · EXPERIENCIAS</p><h1 id="editaTitulo"><span id="editaTitulo1">Momentos únicos,</span><br><em id="editaTitulo2">recuerdos eternos.</em></h1>
 
     <p class="copla" id="editaCopla">
       En AMORA STUDIO transformamos ideas en celebraciones extraordinarias.
-      DiseÃ±amos, coordinamos y cuidamos cada detalle de tu boda; ademÃ¡s, creamos
+      Diseñamos, coordinamos y cuidamos cada detalle de tu boda; además, creamos
       experiencias digitales para conservar cada instante.
     </p>
 
     <form class="buscador" id="buscadorHero" aria-label="Buscar en el estudio">
       <div class="buscador__grupo buscador__grupo--que">
-        <label for="busquedaSeccion">Â¿QuÃ© buscas?</label>
+        <label for="busquedaSeccion">¿Qué buscas?</label>
         <select id="busquedaSeccion">
-          <option value="#estudio">Paquetes de producciÃ³n</option>
+          <option value="#estudio">Paquetes de producción</option>
           <option value="#publicidad">Promociones y experiencias</option>
-          <option value="#collage">El Ã¡lbum AMORA</option>
-          <option value="#albumes">Ãlbumes por momentos</option>
+          <option value="#collage">El álbum AMORA</option>
+          <option value="#albumes">Álbumes por momentos</option>
           <option value="#recuerdos">Fechas y recuerdos</option>
           <option value="#mensajes">Mensajes de invitados</option>
           <option value="#carta">Experiencia digital</option>
-          <option value="#capsula">CÃ¡psula del tiempo</option>
-          <option value="#ubicacion">UbicaciÃ³n y mapa</option>
+          <option value="#capsula">Cápsula del tiempo</option>
+          <option value="#ubicacion">Ubicación y mapa</option>
         </select>
       </div>
 
       <div class="buscador__grupo buscador__grupo--donde">
-        <label for="busquedaLugar">DÃ³nde</label>
+        <label for="busquedaLugar">Dónde</label>
         <input id="busquedaLugar" type="text" value="Cuernavaca, Morelos"
                autocomplete="off" aria-label="Ciudad">
       </div>
@@ -132,70 +132,70 @@
       <button type="submit" class="buscador__cta">Buscar</button>
     </form>
 
-    <p class="buscador__nota" id="editaNotaHero">Servicio a Cuernavaca y todo Morelos Â· experiencias digitales y servicios para celebraciones</p>
+    <p class="buscador__nota" id="editaNotaHero">Servicio a Cuernavaca y todo Morelos · experiencias digitales y servicios para celebraciones</p>
 
     <div class="botonera">
-      <button id="btnAbrir" class="boton boton--relleno" type="button">Ver Ã¡lbum AMORA</button>
+      <button id="btnAbrir" class="boton boton--relleno" type="button">Ver álbum AMORA</button>
       <button id="btnTiendaHero" class="boton boton--instalar" type="button"
               onclick="document.getElementById('publicidad').scrollIntoView({behavior:'smooth'})">
-        âœ¨ Ver promociones
+        ✨ Ver promociones
       </button>
-      <button id="btnPresentacionHero" class="boton" type="button">â–¶ Modo presentaciÃ³n</button>
-      <button id="btnInstalar" class="boton" type="button" hidden>ðŸ“¥ Instalar app</button>
+      <button id="btnPresentacionHero" class="boton" type="button">▶ Modo presentación</button>
+      <button id="btnInstalar" class="boton" type="button" hidden>📥 Instalar app</button>
     </div>
 
     <p class="aviso-instalar" id="avisoInstalar" hidden>
-      âœ“ Â¡App instalada! Ya puedes abrir el estudio desde tu escritorio o pantalla de inicio.
+      ✓ ¡App instalada! Ya puedes abrir el estudio desde tu escritorio o pantalla de inicio.
     </p>
 
     <ul class="promo">
-      <li>â˜… Solo bodas: 100 % especialistas</li>
-      <li>â˜… PlaneaciÃ³n y diseÃ±o integral</li>
-      <li>â˜… Adornos de diseÃ±o propio</li>
-      <li>â˜… Funciona sin conexiÃ³n</li>
+      <li>★ Solo bodas: 100 % especialistas</li>
+      <li>★ Planeación y diseño integral</li>
+      <li>★ Adornos de diseño propio</li>
+      <li>★ Funciona sin conexión</li>
     </ul>
 
     <div class="accesos-rapidos">
-      <article class="acceso-tile"><img class="acceso-tile__foto" src="fotos/foto-06.jpg" alt="PlaneaciÃ³n de boda AMORA STUDIO" loading="lazy">
-        <span class="acceso-tile__icono" aria-hidden="true">ðŸ’</span>
-        <h3>PlaneaciÃ³n & producciÃ³n</h3>
-        <p>CoordinaciÃ³n integral, cronograma y gestiÃ³n de proveedores para tu gran dÃ­a.</p>
-        <a href="#estudio">Conocer servicios â†’</a>
+      <article class="acceso-tile"><img class="acceso-tile__foto" src="fotos/foto-06.jpg" alt="Planeación de boda AMORA STUDIO" loading="lazy">
+        <span class="acceso-tile__icono" aria-hidden="true">💍</span>
+        <h3>Planeación & producción</h3>
+        <p>Coordinación integral, cronograma y gestión de proveedores para tu gran día.</p>
+        <a href="#estudio">Conocer servicios →</a>
       </article>
 
-      <article class="acceso-tile"><img class="acceso-tile__foto" src="fotos/foto-03.jpg" alt="DecoraciÃ³n de boda AMORA STUDIO" loading="lazy">
-        <span class="acceso-tile__icono" aria-hidden="true">ðŸ›</span>
-        <h3>DiseÃ±o & decoraciÃ³n</h3>
-        <p>Conceptos visuales, ambientaciÃ³n y piezas seleccionadas para una celebraciÃ³n con identidad.</p>
-        <a href="#publicidad">Conocer experiencias â†’</a>
+      <article class="acceso-tile"><img class="acceso-tile__foto" src="fotos/foto-03.jpg" alt="Decoración de boda AMORA STUDIO" loading="lazy">
+        <span class="acceso-tile__icono" aria-hidden="true">🛍</span>
+        <h3>Diseño & decoración</h3>
+        <p>Conceptos visuales, ambientación y piezas seleccionadas para una celebración con identidad.</p>
+        <a href="#publicidad">Conocer experiencias →</a>
       </article>
 
       <article class="acceso-tile"><img class="acceso-tile__foto" src="collage-boda.jpg" alt="Recuerdos digitales AMORA STUDIO" loading="lazy">
-        <span class="acceso-tile__icono" aria-hidden="true">âœ‰</span>
+        <span class="acceso-tile__icono" aria-hidden="true">✉</span>
         <h3>Experiencia digital</h3>
-        <p>Invitaciones, Ã¡lbumes, mensajes y recuerdos digitales en un solo espacio.</p>
-        <a href="#carta">Crear mi carta â†’</a>
+        <p>Invitaciones, álbumes, mensajes y recuerdos digitales en un solo espacio.</p>
+        <a href="#carta">Crear mi carta →</a>
       </article>
     </div>
 
-    <div class="hero-cifras" role="list" aria-label="Ãreas de servicio">
-      <div class="hero-cifra" role="listitem"><strong>01</strong><span>PlaneaciÃ³n integral</span></div>
-      <div class="hero-cifra" role="listitem"><strong>02</strong><span>DiseÃ±o y ambientaciÃ³n</span></div>
-      <div class="hero-cifra" role="listitem"><strong>03</strong><span>ProducciÃ³n del evento</span></div>
+    <div class="hero-cifras" role="list" aria-label="Áreas de servicio">
+      <div class="hero-cifra" role="listitem"><strong>01</strong><span>Planeación integral</span></div>
+      <div class="hero-cifra" role="listitem"><strong>02</strong><span>Diseño y ambientación</span></div>
+      <div class="hero-cifra" role="listitem"><strong>03</strong><span>Producción del evento</span></div>
       <div class="hero-cifra" role="listitem"><strong>04</strong><span>Recuerdos digitales</span></div>
     </div>
 
     <div class="sesion" id="sesionChip" hidden>
-      <span class="sesion__icono" aria-hidden="true">â™¥</span>
+      <span class="sesion__icono" aria-hidden="true">♥</span>
       <span class="sesion__saludo" id="sesionSaludo">Invitado</span>
       <button class="sesion__salir" id="btnSalirSesion" type="button">Salir</button>
     </div>
   </header>
 
   <!-- ==================================================================
-       BLOQUE D Â· NAVEGACIÃ“N FIJA
+       BLOQUE D · NAVEGACIÓN FIJA
        ================================================================== -->
-  <nav class="navegacion" aria-label="Secciones de la pÃ¡gina">
+  <nav class="navegacion" aria-label="Secciones de la página">
     <div class="navegacion__interior">
       <a class="marcador" href="#inicio">
         <span class="marcador__monograma" aria-hidden="true">A</span>
@@ -206,19 +206,19 @@
         <a href="#publicidad">Promociones</a>
         <a href="#mi-evento">Mi evento AMORA</a>
         <a href="#estudio">Servicios</a>
-        <a href="#collage">Ãlbum AMORA</a>
-        <a href="#albumes">Ãlbumes</a>
+        <a href="#collage">Álbum AMORA</a>
+        <a href="#albumes">Álbumes</a>
         <a href="#recuerdos">Calendario</a>
         <a href="#avisos">Recordatorios</a>
         <a href="#mensajes">Libro de mensajes</a>
-        <a href="#carta">InvitaciÃ³n</a>
-        <a href="#capsula">CÃ¡psula del tiempo</a>
-        <a href="#ubicacion">UbicaciÃ³n</a>
+        <a href="#carta">Invitación</a>
+        <a href="#capsula">Cápsula del tiempo</a>
+        <a href="#ubicacion">Ubicación</a>
       </div>
 
       <div class="nav-herramientas">
         <button class="tema-boton" id="btnTema" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
-          <span id="iconoTema" aria-hidden="true">â˜¾</span><span id="textoTema">Modo oscuro</span>
+          <span id="iconoTema" aria-hidden="true">☾</span><span id="textoTema">Modo oscuro</span>
         </button>
         <a class="nav-acceso" href="login.html">Acceso clientes</a>
         <a class="nav-cta" href="#estudio">Conocer servicios</a>
@@ -229,52 +229,52 @@
   <main id="contenido">
 
     <!-- ================================================================
-         PUBLICIDAD Â· CAMPAÃ‘AS Y EXPERIENCIAS AMORA
+         PUBLICIDAD · CAMPAÑAS Y EXPERIENCIAS AMORA
          ================================================================ -->
     <section class="hoja publicidad" id="publicidad" aria-labelledby="tituloPublicidad">
       <div class="titulo-seccion">
         <span class="linea" aria-hidden="true"></span>
-        <h2 id="tituloPublicidad">Un dÃ­a especial merece una gran historia</h2>
+        <h2 id="tituloPublicidad">Un día especial merece una gran historia</h2>
         <span class="linea" aria-hidden="true"></span>
       </div>
-      <p class="aviso">Descubre lo que podemos crear para tu celebraciÃ³n. InspÃ­rate, conoce nuestros servicios y encuentra los detalles que harÃ¡n inolvidable tu boda.</p>
+      <p class="aviso">Descubre lo que podemos crear para tu celebración. Inspírate, conoce nuestros servicios y encuentra los detalles que harán inolvidable tu boda.</p>
 
       <article class="publicidad__principal">
-        <img src="fotos/foto-06.jpg" alt="DecoraciÃ³n elegante para una celebraciÃ³n de boda" loading="lazy">
+        <img src="fotos/foto-06.jpg" alt="Decoración elegante para una celebración de boda" loading="lazy">
         <div class="publicidad__velo"></div>
         <div class="publicidad__contenido">
-          <span class="publicidad__etiqueta">AMORA STUDIO Â· BODAS CON IDENTIDAD</span>
-          <h3>Tu historia de amor, diseÃ±ada hasta el Ãºltimo detalle.</h3>
-          <p>PlaneaciÃ³n, decoraciÃ³n, detalles especiales y recuerdos digitales en un solo lugar.</p>
+          <span class="publicidad__etiqueta">AMORA STUDIO · BODAS CON IDENTIDAD</span>
+          <h3>Tu historia de amor, diseñada hasta el último detalle.</h3>
+          <p>Planeación, decoración, detalles especiales y recuerdos digitales en un solo lugar.</p>
           <a class="boton boton--relleno" href="#estudio">Conoce nuestros servicios</a>
         </div>
       </article>
 
       <div class="publicidad__rejilla">
         <article class="publicidad__tarjeta">
-          <img src="fotos/foto-03.jpg" alt="DecoraciÃ³n floral para boda" loading="lazy">
-          <div><span class="publicidad__mini">DISEÃ‘O Y DECORACIÃ“N</span><h3>Detalles que hablan de ustedes</h3>
+          <img src="fotos/foto-03.jpg" alt="Decoración floral para boda" loading="lazy">
+          <div><span class="publicidad__mini">DISEÑO Y DECORACIÓN</span><h3>Detalles que hablan de ustedes</h3>
           <p>Adornos y elementos decorativos para darle personalidad a cada espacio.</p>
-          <a href="#estudio">Conocer servicios <span aria-hidden="true">â†’</span></a></div>
+          <a href="#estudio">Conocer servicios <span aria-hidden="true">→</span></a></div>
         </article>
         <article class="publicidad__tarjeta">
-          <img src="collage-boda.jpg" alt="Recuerdos y fotografÃ­as de una boda" loading="lazy">
+          <img src="collage-boda.jpg" alt="Recuerdos y fotografías de una boda" loading="lazy">
           <div><span class="publicidad__mini">RECUERDOS DIGITALES</span><h3>Revive cada instante</h3>
-          <p>Conserva fotografÃ­as, mensajes y momentos importantes de tu celebraciÃ³n.</p>
-          <a href="#collage">Descubrir la experiencia <span aria-hidden="true">â†’</span></a></div>
+          <p>Conserva fotografías, mensajes y momentos importantes de tu celebración.</p>
+          <a href="#collage">Descubrir la experiencia <span aria-hidden="true">→</span></a></div>
         </article>
         <article class="publicidad__tarjeta">
           <img src="fotos/foto-11.jpg" alt="Pareja celebrando su boda" loading="lazy">
-          <div><span class="publicidad__mini">PLANEACIÃ“N INTEGRAL</span><h3>Disfruta; nosotros cuidamos los detalles</h3>
-          <p>Conoce las opciones de coordinaciÃ³n y producciÃ³n para tu gran dÃ­a.</p>
-          <a href="#estudio">Solicitar informaciÃ³n <span aria-hidden="true">â†’</span></a></div>
+          <div><span class="publicidad__mini">PLANEACIÓN INTEGRAL</span><h3>Disfruta; nosotros cuidamos los detalles</h3>
+          <p>Conoce las opciones de coordinación y producción para tu gran día.</p>
+          <a href="#estudio">Solicitar información <span aria-hidden="true">→</span></a></div>
         </article>
       </div>
-      <p class="publicidad__nota">Â¿Tienes una idea en mente? Explora las secciones y prepara tu celebraciÃ³n a tu manera.</p>
+      <p class="publicidad__nota">¿Tienes una idea en mente? Explora las secciones y prepara tu celebración a tu manera.</p>
     </section>
 
     <!-- ================================================================
-         01 Â· NUESTRO ESTUDIO â€” servicios y paquetes
+         01 · NUESTRO ESTUDIO — servicios y paquetes
          ================================================================ -->
     <section class="hoja" id="estudio">
       <div class="titulo-seccion">
@@ -284,106 +284,106 @@
       </div>
 
       <p class="aviso">
-        Un solo equipo para los tres momentos de cada boda: la producciÃ³n, la
-        decoraciÃ³n y el recuerdo para siempre.
+        Un solo equipo para los tres momentos de cada boda: la producción, la
+        decoración y el recuerdo para siempre.
       </p>
-      <p class="nota-comercial">Cada celebraciÃ³n se diseÃ±a a la medida. Los paquetes y precios mostrados son referenciales; la propuesta final se confirma mediante una cotizaciÃ³n personalizada.</p>
+      <p class="nota-comercial">Cada celebración se diseña a la medida. Los paquetes y precios mostrados son referenciales; la propuesta final se confirma mediante una cotización personalizada.</p>
 
       <div class="servicios">
-        <article class="servicio"><img class="servicio__foto" src="fotos/foto-06.jpg" alt="Montaje y coordinaciÃ³n de una recepciÃ³n" loading="lazy">
-          <span class="servicio__icono" aria-hidden="true">ðŸ’</span>
-          <h3>ProducciÃ³n en sitio</h3>
+        <article class="servicio"><img class="servicio__foto" src="fotos/foto-06.jpg" alt="Montaje y coordinación de una recepción" loading="lazy">
+          <span class="servicio__icono" aria-hidden="true">💍</span>
+          <h3>Producción en sitio</h3>
           <p>
-            Coordinamos la ceremonia y la recepciÃ³n con una lÃ­nea de tiempo al
+            Coordinamos la ceremonia y la recepción con una línea de tiempo al
             minuto: proveedores, montaje, protocolo y flujo de invitados.
           </p>
         </article>
 
-        <article class="servicio"><img class="servicio__foto" src="fotos/foto-03.jpg" alt="Detalle de ambientaciÃ³n floral" loading="lazy">
-          <span class="servicio__icono" aria-hidden="true">ðŸŒ¸</span>
-          <h3>DiseÃ±o y ambientaciÃ³n floral</h3>
+        <article class="servicio"><img class="servicio__foto" src="fotos/foto-03.jpg" alt="Detalle de ambientación floral" loading="lazy">
+          <span class="servicio__icono" aria-hidden="true">🌸</span>
+          <h3>Diseño y ambientación floral</h3>
           <p>
-            Arcos, luminarias, centros de mesa y arreglos florales diseÃ±ados para
-            crear una ambientaciÃ³n elegante y coherente con tu celebraciÃ³n.
+            Arcos, luminarias, centros de mesa y arreglos florales diseñados para
+            crear una ambientación elegante y coherente con tu celebración.
           </p>
         </article>
 
-        <article class="servicio"><img class="servicio__foto" src="fotos/foto-11.jpg" alt="FotografÃ­a de pareja en su boda" loading="lazy">
-          <span class="servicio__icono" aria-hidden="true">ðŸ“¸</span>
-          <h3>FotografÃ­a &amp; video</h3>
+        <article class="servicio"><img class="servicio__foto" src="fotos/foto-11.jpg" alt="Fotografía de pareja en su boda" loading="lazy">
+          <span class="servicio__icono" aria-hidden="true">📸</span>
+          <h3>Fotografía &amp; video</h3>
           <p>
-            Cobertura en dos cÃ¡maras, sesiÃ³n de los novios al atardecer y
-            entrega rÃ¡pida en el Ã¡lbum digital AMORA.
+            Cobertura en dos cámaras, sesión de los novios al atardecer y
+            entrega rápida en el álbum digital AMORA.
           </p>
         </article>
 
-        <article class="servicio"><img class="servicio__foto" src="collage-boda.jpg" alt="Ãlbum digital de recuerdos" loading="lazy">
-          <span class="servicio__icono" aria-hidden="true">ðŸ–¤</span>
-          <h3>Ãlbum y recuerdos</h3>
+        <article class="servicio"><img class="servicio__foto" src="collage-boda.jpg" alt="Álbum digital de recuerdos" loading="lazy">
+          <span class="servicio__icono" aria-hidden="true">🖤</span>
+          <h3>Álbum y recuerdos</h3>
           <p>
-            El Ã¡lbum digital de AMORA STUDIO reÃºne fotografÃ­as, mensajes de invitados,
-            carta de invitaciÃ³n y cÃ¡psula del tiempo.
+            El álbum digital de AMORA STUDIO reúne fotografías, mensajes de invitados,
+            carta de invitación y cápsula del tiempo.
           </p>
         </article>
       </div>
 
       <div class="paquetes">
-        <h3 class="paquetes__titulo">Paquetes AMORA Â· <a href="tel:7773128890">cotiza sin compromiso</a></h3>
+        <h3 class="paquetes__titulo">Paquetes AMORA · <a href="tel:7773128890">cotiza sin compromiso</a></h3>
 
         <article class="premio"><img class="paquete__foto" src="fotos/foto-01.jpg" alt="Esencial AMORA AMORA STUDIO" loading="lazy">
           <p class="premio__voto">
-            <strong>PAQUETE DE ENTRADA</strong> Â· Servicio sujeto a disponibilidad
+            <strong>PAQUETE DE ENTRADA</strong> · Servicio sujeto a disponibilidad
           </p>
           <h4 class="premio__nombre">Esencial AMORA</h4>
           <p class="premio__desde">Desde <strong>$14,900</strong> <span>MXN</span></p>
           <ul>
-            <li>âœ“ Ceremonia + recepciÃ³n para 40 invitados</li>
-            <li>âœ“ DecoraciÃ³n con detalles seleccionados por AMORA STUDIO</li>
-            <li>âœ“ Ãlbum digital de 8 fotos</li>
+            <li>✓ Ceremonia + recepción para 40 invitados</li>
+            <li>✓ Decoración con detalles seleccionados por AMORA STUDIO</li>
+            <li>✓ Álbum digital de 8 fotos</li>
           </ul>
         </article>
 
         <article class="premio premio--destacado"><img class="paquete__foto" src="fotos/foto-09.jpg" alt="Experiencia integral AMORA STUDIO" loading="lazy">
           <span class="premio__cinta">Experiencia integral</span>
           <p class="premio__voto">
-            <strong>EXPERIENCIA SIGNATURE</strong> Â· Servicio sujeto a disponibilidad
+            <strong>EXPERIENCIA SIGNATURE</strong> · Servicio sujeto a disponibilidad
           </p>
           <h4 class="premio__nombre">Signature AMORA</h4>
           <p class="premio__desde">Desde <strong>$27,900</strong> <span>MXN</span></p>
           <ul>
-            <li>âœ“ Hasta 100 invitados</li>
-            <li>âœ“ DecoraciÃ³n completa + arco</li>
-            <li>âœ“ Cobertura de foto y video</li>
-            <li>âœ“ Experiencia digital oficial</li>
+            <li>✓ Hasta 100 invitados</li>
+            <li>✓ Decoración completa + arco</li>
+            <li>✓ Cobertura de foto y video</li>
+            <li>✓ Experiencia digital oficial</li>
           </ul>
         </article>
 
         <article class="premio"><img class="paquete__foto" src="fotos/foto-11.jpg" alt="Experiencia exclusiva AMORA STUDIO" loading="lazy">
           <p class="premio__voto">
-            <strong>EXPERIENCIA EXCLUSIVA</strong> Â· Servicio sujeto a disponibilidad
+            <strong>EXPERIENCIA EXCLUSIVA</strong> · Servicio sujeto a disponibilidad
           </p>
           <h4 class="premio__nombre">Atelier AMORA</h4>
           <p class="premio__desde">Desde <strong>$48,900</strong> <span>MXN</span></p>
           <ul>
-            <li>âœ“ Bodas de hasta 220 invitados</li>
-            <li>âœ“ DiseÃ±o de decoraciÃ³n a medida</li>
-            <li>âœ“ Ãlbum AMORA + Ã¡lbum impreso</li>
-            <li>âœ“ CÃ¡psula del tiempo con entrega</li>
+            <li>✓ Bodas de hasta 220 invitados</li>
+            <li>✓ Diseño de decoración a medida</li>
+            <li>✓ Álbum AMORA + álbum impreso</li>
+            <li>✓ Cápsula del tiempo con entrega</li>
           </ul>
         </article>
       </div>
     </section>
 
     <!-- ================================================================
-         INSPIRACIÃ“N Â· DETALLES Y ESTILO PARA CELEBRACIONES
+         INSPIRACIÓN · DETALLES Y ESTILO PARA CELEBRACIONES
          ================================================================ -->
     <section class="hoja" id="tienda" aria-labelledby="tituloInspiracion">
       <div class="titulo-seccion">
         <span class="linea" aria-hidden="true"></span>
-        <h2 id="tituloInspiracion">InspiraciÃ³n para cada detalle</h2>
+        <h2 id="tituloInspiracion">Inspiración para cada detalle</h2>
         <span class="linea" aria-hidden="true"></span>
       </div>
-      <p class="aviso">Una selecciÃ³n visual de ideas para ambientar tu celebraciÃ³n. Esta secciÃ³n es Ãºnicamente inspiracional: por ahora AMORA STUDIO no ofrece compras ni pagos en lÃ­nea.</p>
+      <p class="aviso">Una selección visual de ideas para ambientar tu celebración. Esta sección es únicamente inspiracional: por ahora AMORA STUDIO no ofrece compras ni pagos en línea.</p>
       <div class="seccion-galeria" style="margin-top:18px">
         <img src="fotos/google-boda-1.jpg" alt="Novios con ramo al atardecer" loading="lazy">
         <img src="fotos/google-boda-2.jpg" alt="Novios soltando globos en su boda" loading="lazy">
@@ -393,79 +393,79 @@
 
     <div class="aviso-flotante" id="avisoFlotante" role="status" aria-live="polite" hidden></div>
 
-    <!-- EXPERIENCIA INTEGRAL AMORA Â· COTIZACIONES Y ORGANIZACIÃ“N LOCAL -->
+    <!-- EXPERIENCIA INTEGRAL AMORA · COTIZACIONES Y ORGANIZACIÓN LOCAL -->
     <section class="hoja amora-integral" id="mi-evento" aria-labelledby="tituloMiEvento">
-      <div class="titulo-seccion"><span class="linea" aria-hidden="true"></span><h2 id="tituloMiEvento">Tu evento comienza aquÃ­</h2><span class="linea" aria-hidden="true"></span></div>
-      <p class="aviso">Explora nuestros servicios, prepara una solicitud personalizada y organiza los detalles de tu celebraciÃ³n. Todo se guarda en este dispositivo, incluso sin conexiÃ³n.</p>
+      <div class="titulo-seccion"><span class="linea" aria-hidden="true"></span><h2 id="tituloMiEvento">Tu evento comienza aquí</h2><span class="linea" aria-hidden="true"></span></div>
+      <p class="aviso">Explora nuestros servicios, prepara una solicitud personalizada y organiza los detalles de tu celebración. Todo se guarda en este dispositivo, incluso sin conexión.</p>
 
       <div class="seccion-galeria" aria-hidden="false">
-        <img src="fotos/foto-04.jpg" alt="DecoraciÃ³n de boda con arco iluminado AMORA STUDIO" loading="lazy">
-        <img src="fotos/foto-06.jpg" alt="Montaje de recepciÃ³n de boda AMORA STUDIO" loading="lazy">
+        <img src="fotos/foto-04.jpg" alt="Decoración de boda con arco iluminado AMORA STUDIO" loading="lazy">
+        <img src="fotos/foto-06.jpg" alt="Montaje de recepción de boda AMORA STUDIO" loading="lazy">
         <img src="fotos/foto-03.jpg" alt="Detalle floral de boda AMORA STUDIO" loading="lazy">
       </div>
 
       <div class="integral-intro">
-        <div><span class="integral-kicker">EXPERIENCIA AMORA</span><h3>Una celebraciÃ³n con tu esencia, planeada en un solo lugar.</h3><p>Selecciona lo que imaginas para tu evento y crea una solicitud de cotizaciÃ³n. No se realizan compras ni cobros desde esta plataforma.</p></div>
-        <div class="integral-sello"><span>AMORA</span><small>EVENT PLANNING</small><b>â™¥</b></div>
+        <div><span class="integral-kicker">EXPERIENCIA AMORA</span><h3>Una celebración con tu esencia, planeada en un solo lugar.</h3><p>Selecciona lo que imaginas para tu evento y crea una solicitud de cotización. No se realizan compras ni cobros desde esta plataforma.</p></div>
+        <div class="integral-sello"><span>AMORA</span><small>EVENT PLANNING</small><b>♥</b></div>
       </div>
 
-      <div class="integral-subtitulo"><span>01</span><div><h3>Servicios para tu celebraciÃ³n</h3><p>Elige las Ã¡reas en las que te gustarÃ­a recibir asesorÃ­a.</p></div></div>
+      <div class="integral-subtitulo"><span>01</span><div><h3>Servicios para tu celebración</h3><p>Elige las áreas en las que te gustaría recibir asesoría.</p></div></div>
       <div class="servicios-selector" id="serviciosSelector">
-        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="PlaneaciÃ³n y coordinaciÃ³n"><span class="servicio-opcion__icono">âœ§</span><strong>PlaneaciÃ³n y coordinaciÃ³n</strong><small>OrganizaciÃ³n general, cronograma y acompaÃ±amiento.</small></label>
-        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="DiseÃ±o y decoraciÃ³n"><span class="servicio-opcion__icono">â€</span><strong>DiseÃ±o y decoraciÃ³n</strong><small>AmbientaciÃ³n, flores, mesas y escenarios.</small></label>
-        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="FotografÃ­a y video"><span class="servicio-opcion__icono">â™¡</span><strong>FotografÃ­a y video</strong><small>Registro de momentos y recuerdos.</small></label>
-        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="Invitaciones digitales"><span class="servicio-opcion__icono">âœ‰</span><strong>Invitaciones digitales</strong><small>DiseÃ±o personalizado para compartir con invitados.</small></label>
-        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="Experiencias y recuerdos"><span class="servicio-opcion__icono">â™§</span><strong>Experiencias y recuerdos</strong><small>Ãlbum, collage y detalles conmemorativos.</small></label>
-        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="CoordinaciÃ³n del dÃ­a del evento"><span class="servicio-opcion__icono">â—‡</span><strong>CoordinaciÃ³n del evento</strong><small>Apoyo para que cada momento siga su plan.</small></label>
+        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="Planeación y coordinación"><span class="servicio-opcion__icono">✧</span><strong>Planeación y coordinación</strong><small>Organización general, cronograma y acompañamiento.</small></label>
+        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="Diseño y decoración"><span class="servicio-opcion__icono">❀</span><strong>Diseño y decoración</strong><small>Ambientación, flores, mesas y escenarios.</small></label>
+        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="Fotografía y video"><span class="servicio-opcion__icono">♡</span><strong>Fotografía y video</strong><small>Registro de momentos y recuerdos.</small></label>
+        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="Invitaciones digitales"><span class="servicio-opcion__icono">✉</span><strong>Invitaciones digitales</strong><small>Diseño personalizado para compartir con invitados.</small></label>
+        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="Experiencias y recuerdos"><span class="servicio-opcion__icono">♧</span><strong>Experiencias y recuerdos</strong><small>Álbum, collage y detalles conmemorativos.</small></label>
+        <label class="servicio-opcion"><input type="checkbox" name="servicioAmora" value="Coordinación del día del evento"><span class="servicio-opcion__icono">◇</span><strong>Coordinación del evento</strong><small>Apoyo para que cada momento siga su plan.</small></label>
       </div>
 
-      <div class="integral-subtitulo"><span>02</span><div><h3>Solicita una cotizaciÃ³n</h3><p>CuÃ©ntanos lo esencial de tu evento. La solicitud quedarÃ¡ guardada localmente.</p></div></div>
+      <div class="integral-subtitulo"><span>02</span><div><h3>Solicita una cotización</h3><p>Cuéntanos lo esencial de tu evento. La solicitud quedará guardada localmente.</p></div></div>
       <form class="amora-formulario" id="formSolicitudAmora">
         <div class="amora-campo"><label for="solNombre">Nombre de contacto *</label><input id="solNombre" name="nombre" required maxlength="80" autocomplete="name" placeholder="Tu nombre"></div>
-        <div class="amora-campo"><label for="solCorreo">Correo electrÃ³nico (opcional)</label><input id="solCorreo" name="correo" type="email" maxlength="120" autocomplete="email" placeholder="nombre@correo.com"></div>
-        <div class="amora-campo"><label for="solTelefono">TelÃ©fono (opcional)</label><input id="solTelefono" name="telefono" type="tel" maxlength="25" autocomplete="tel" placeholder="Tu nÃºmero de contacto"></div>
-        <div class="amora-campo"><label for="solTipo">Tipo de celebraciÃ³n *</label><select id="solTipo" name="tipo" required><option value="">Selecciona una opciÃ³n</option><option>Boda</option><option>Compromiso</option><option>Aniversario</option><option>CelebraciÃ³n especial</option><option>Otro evento</option></select></div>
+        <div class="amora-campo"><label for="solCorreo">Correo electrónico (opcional)</label><input id="solCorreo" name="correo" type="email" maxlength="120" autocomplete="email" placeholder="nombre@correo.com"></div>
+        <div class="amora-campo"><label for="solTelefono">Teléfono (opcional)</label><input id="solTelefono" name="telefono" type="tel" maxlength="25" autocomplete="tel" placeholder="Tu número de contacto"></div>
+        <div class="amora-campo"><label for="solTipo">Tipo de celebración *</label><select id="solTipo" name="tipo" required><option value="">Selecciona una opción</option><option>Boda</option><option>Compromiso</option><option>Aniversario</option><option>Celebración especial</option><option>Otro evento</option></select></div>
         <div class="amora-campo"><label for="solFecha">Fecha estimada *</label><input id="solFecha" name="fecha" type="date" required></div>
-        <div class="amora-campo"><label for="solInvitados">NÃºmero aproximado de invitados</label><input id="solInvitados" name="invitados" type="number" min="1" max="5000" placeholder="Ej. 100"></div>
-        <div class="amora-campo"><label for="solPresupuesto">Presupuesto estimado (opcional)</label><select id="solPresupuesto" name="presupuesto"><option value="">Prefiero definirlo despuÃ©s</option><option>Menos de $30,000 MXN</option><option>$30,000 a $60,000 MXN</option><option>$60,000 a $100,000 MXN</option><option>$100,000 a $200,000 MXN</option><option>MÃ¡s de $200,000 MXN</option></select></div>
-        <div class="amora-campo amora-campo--ancho"><label for="solDetalles">CuÃ©ntanos cÃ³mo imaginas tu evento</label><textarea id="solDetalles" name="detalles" rows="4" maxlength="1200" placeholder="Estilo, colores, lugar, necesidades especialesâ€¦"></textarea></div>
-        <div class="amora-campo amora-campo--ancho"><div class="sol-resumen" id="resumenSeleccion">Selecciona uno o mÃ¡s servicios para incluirlos en tu solicitud.</div><p class="amora-nota">Esta solicitud no es una reservaciÃ³n confirmada ni genera un cobro. Los precios y la disponibilidad se revisan de manera personalizada.</p></div>
-        <div class="amora-campo amora-campo--ancho amora-acciones"><button class="boton boton--relleno" type="submit">Guardar solicitud de cotizaciÃ³n</button><button class="boton" type="button" id="btnLimpiarSolicitud">Limpiar formulario</button></div>
+        <div class="amora-campo"><label for="solInvitados">Número aproximado de invitados</label><input id="solInvitados" name="invitados" type="number" min="1" max="5000" placeholder="Ej. 100"></div>
+        <div class="amora-campo"><label for="solPresupuesto">Presupuesto estimado (opcional)</label><select id="solPresupuesto" name="presupuesto"><option value="">Prefiero definirlo después</option><option>Menos de $30,000 MXN</option><option>$30,000 a $60,000 MXN</option><option>$60,000 a $100,000 MXN</option><option>$100,000 a $200,000 MXN</option><option>Más de $200,000 MXN</option></select></div>
+        <div class="amora-campo amora-campo--ancho"><label for="solDetalles">Cuéntanos cómo imaginas tu evento</label><textarea id="solDetalles" name="detalles" rows="4" maxlength="1200" placeholder="Estilo, colores, lugar, necesidades especiales…"></textarea></div>
+        <div class="amora-campo amora-campo--ancho"><div class="sol-resumen" id="resumenSeleccion">Selecciona uno o más servicios para incluirlos en tu solicitud.</div><p class="amora-nota">Esta solicitud no es una reservación confirmada ni genera un cobro. Los precios y la disponibilidad se revisan de manera personalizada.</p></div>
+        <div class="amora-campo amora-campo--ancho amora-acciones"><button class="boton boton--relleno" type="submit">Guardar solicitud de cotización</button><button class="boton" type="button" id="btnLimpiarSolicitud">Limpiar formulario</button></div>
         <p class="amora-feedback" id="solFeedback" role="status" aria-live="polite"></p>
       </form>
 
-      <div class="integral-subtitulo"><span>03</span><div><h3>Mi organizador de evento</h3><p>Usa este espacio como una agenda privada para preparar tu celebraciÃ³n.</p></div></div>
+      <div class="integral-subtitulo"><span>03</span><div><h3>Mi organizador de evento</h3><p>Usa este espacio como una agenda privada para preparar tu celebración.</p></div></div>
       <div class="organizador-grid">
         <section class="organizador-panel"><h4>Lista de pendientes</h4><form id="formPendienteAmora" class="fila-agregar"><input id="nuevoPendienteAmora" maxlength="120" placeholder="Ej. Elegir lugar de ceremonia" aria-label="Nuevo pendiente"><button class="boton boton--relleno" type="submit">Agregar</button></form><ul id="listaPendientesAmora" class="lista-pendientes"></ul><p class="amora-nota">Los pendientes se guardan en este dispositivo.</p></section>
-        <section class="organizador-panel"><h4>Lista de invitados</h4><form id="formInvitadoAmora" class="fila-agregar"><input id="nuevoInvitadoAmora" maxlength="90" placeholder="Nombre del invitado" aria-label="Nombre del invitado"><button class="boton boton--relleno" type="submit">Agregar</button></form><div class="invitados-contador" id="contadorInvitadosAmora">0 invitados Â· 0 confirmados</div><ul id="listaInvitadosAmora" class="lista-pendientes"></ul></section>
+        <section class="organizador-panel"><h4>Lista de invitados</h4><form id="formInvitadoAmora" class="fila-agregar"><input id="nuevoInvitadoAmora" maxlength="90" placeholder="Nombre del invitado" aria-label="Nombre del invitado"><button class="boton boton--relleno" type="submit">Agregar</button></form><div class="invitados-contador" id="contadorInvitadosAmora">0 invitados · 0 confirmados</div><ul id="listaInvitadosAmora" class="lista-pendientes"></ul></section>
       </div>
 
-      <div class="integral-subtitulo"><span>04</span><div><h3>AdministraciÃ³n local de solicitudes</h3><p>Consulta las solicitudes registradas en este navegador y genera una copia imprimible.</p></div></div>
-      <div class="admin-local-cabecera"><div><strong id="contadorSolicitudesAmora">0 solicitudes guardadas</strong><small>InformaciÃ³n almacenada Ãºnicamente en este dispositivo.</small></div><button class="boton" id="btnExportarSolicitudesAmora" type="button">Imprimir / guardar PDF</button></div>
-      <div id="listaSolicitudesAmora" class="solicitudes-locales"><p class="lista-vacia">TodavÃ­a no hay solicitudes guardadas.</p></div>
-      <p class="amora-nota amora-nota--privacidad">Privacidad y respaldo: los datos no se envÃ­an a AMORA STUDIO ni a otros dispositivos. Si borras los datos del navegador o cambias de dispositivo, podrÃ­as perderlos. Utiliza la opciÃ³n de impresiÃ³n para conservar una copia.</p>
+      <div class="integral-subtitulo"><span>04</span><div><h3>Administración local de solicitudes</h3><p>Consulta las solicitudes registradas en este navegador y genera una copia imprimible.</p></div></div>
+      <div class="admin-local-cabecera"><div><strong id="contadorSolicitudesAmora">0 solicitudes guardadas</strong><small>Información almacenada únicamente en este dispositivo.</small></div><button class="boton" id="btnExportarSolicitudesAmora" type="button">Imprimir / guardar PDF</button></div>
+      <div id="listaSolicitudesAmora" class="solicitudes-locales"><p class="lista-vacia">Todavía no hay solicitudes guardadas.</p></div>
+      <p class="amora-nota amora-nota--privacidad">Privacidad y respaldo: los datos no se envían a AMORA STUDIO ni a otros dispositivos. Si borras los datos del navegador o cambias de dispositivo, podrías perderlos. Utiliza la opción de impresión para conservar una copia.</p>
     </section>
 
     <!-- ================================================================
-         04 Â· EL ÃLBUM COLLAGE â€” muestra del producto estrella
+         04 · EL ÁLBUM COLLAGE — muestra del producto estrella
          ================================================================ -->
     <section class="album" id="collage">
       <div class="titulo-seccion">
         <span class="linea" aria-hidden="true"></span>
-        <h2>El Ã¡lbum AMORA</h2>
+        <h2>El álbum AMORA</h2>
         <span class="linea" aria-hidden="true"></span>
       </div>
 
       <p class="aviso">
-        Nuestro producto estrella: ocho fotografÃ­as enmarcadas sobre papel crema,
-        monograma central y detalles en dorado. AsÃ­ queda guardada cada boda del estudio.
+        Nuestro producto estrella: ocho fotografías enmarcadas sobre papel crema,
+        monograma central y detalles en dorado. Así queda guardada cada boda del estudio.
       </p>
 
       <figure class="marco">
-        <span class="marco__corazon" aria-hidden="true">â™¥</span>
+        <span class="marco__corazon" aria-hidden="true">♥</span>
         <img src="collage-boda.jpg"
-             alt="ComposiciÃ³n de recuerdos de boda con 8 fotografÃ­as y una tarjeta que dice Nuestra Boda">
-        <figcaption>El Ã¡lbum completo Â· 1800 Ã— 2559 px Â· 8 fotos + tarjeta</figcaption>
+             alt="Composición de recuerdos de boda con 8 fotografías y una tarjeta que dice Nuestra Boda">
+        <figcaption>El álbum completo · 1800 × 2559 px · 8 fotos + tarjeta</figcaption>
       </figure>
 
       <div class="botonera botonera--centrada">
@@ -475,72 +475,72 @@
     </section>
 
     <!-- ================================================================
-         05 Â· ÃLBUMES POR MOMENTOS
+         05 · ÁLBUMES POR MOMENTOS
          ================================================================ -->
     <section class="hoja" id="albumes">
       <div class="titulo-seccion">
         <span class="linea" aria-hidden="true"></span>
-        <h2>Ãlbumes por momentos</h2>
+        <h2>Álbumes por momentos</h2>
         <span class="linea" aria-hidden="true"></span>
       </div>
 
       <p class="aviso">
-        Cada momento de la boda tiene su propio Ã¡lbum. Pulsa una portada para ver sus
-        fotografÃ­as y aÃ±ade las tuyas desde tu dispositivo.
+        Cada momento de la boda tiene su propio álbum. Pulsa una portada para ver sus
+        fotografías y añade las tuyas desde tu dispositivo.
       </p>
 
       <div class="seccion-galeria">
         <img src="fotos/foto-08.jpg" alt="Pareja de novios AMORA STUDIO" loading="lazy">
         <img src="fotos/foto-11.jpg" alt="Pareja celebrando su boda AMORA STUDIO" loading="lazy">
-        <img src="collage-boda.jpg" alt="Ãlbum de recuerdos de boda AMORA STUDIO" loading="lazy">
+        <img src="collage-boda.jpg" alt="Álbum de recuerdos de boda AMORA STUDIO" loading="lazy">
       </div>
 
-      <div class="albumes" id="listaAlbumes" aria-label="Ãlbumes de la boda"></div>
+      <div class="albumes" id="listaAlbumes" aria-label="Álbumes de la boda"></div>
 
       <div class="album-barra">
-        <h3 class="album-titulo" id="albumTitulo">Todas las fotografÃ­as</h3>
+        <h3 class="album-titulo" id="albumTitulo">Todas las fotografías</h3>
         <div class="album-barra__acciones">
           <button class="enlace-plano" id="btnVerTodas" type="button">Ver todas</button>
           <button class="enlace-plano" id="btnMezclar" type="button">Mezclar fotos</button>
           <label class="enlace-plano enlace-archivo" id="etiquetaAgregarFotos">
-            + AÃ±adir fotos
+            + Añadir fotos
             <input type="file" id="inputFotosAlbum" accept="image/*" multiple hidden>
           </label>
         </div>
       </div>
 
       <p class="album-descripcion" id="albumDescripcion">
-        La historia completa, del primer detalle al Ãºltimo baile.
+        La historia completa, del primer detalle al último baile.
       </p>
 
       <div class="mosaico" id="mosaico"></div>
 
       <p class="lista-vacia" id="albumVacio" hidden>
-        Este Ã¡lbum todavÃ­a no tiene fotografÃ­as. AÃ±ade las primeras con Â«AÃ±adir fotosÂ».
+        Este álbum todavía no tiene fotografías. Añade las primeras con «Añadir fotos».
       </p>
 
       <p class="nota-pie">
-        Las fotografÃ­as que aÃ±adas se guardan en este dispositivo y tambiÃ©n funcionan sin conexiÃ³n.
+        Las fotografías que añadas se guardan en este dispositivo y también funcionan sin conexión.
       </p>
     </section>
 
     <!-- ================================================================
-         06 Â· MODO PRESENTACIÃ“N
+         06 · MODO PRESENTACIÓN
          ================================================================ -->
     <section class="hoja" id="presentacion">
       <div class="titulo-seccion">
         <span class="linea" aria-hidden="true"></span>
-        <h2>Modo presentaciÃ³n</h2>
+        <h2>Modo presentación</h2>
         <span class="linea" aria-hidden="true"></span>
       </div>
 
       <p class="aviso">
-        Reproduce los recuerdos en pantalla completa, con la velocidad y la transiciÃ³n que elijas.
-        Puedes aÃ±adir mÃºsica desde tu dispositivo.
+        Reproduce los recuerdos en pantalla completa, con la velocidad y la transición que elijas.
+        Puedes añadir música desde tu dispositivo.
       </p>
 
       <div class="seccion-galeria">
-        <img src="fotos/foto-10.jpg" alt="DecoraciÃ³n de boda con globos AMORA STUDIO" loading="lazy">
+        <img src="fotos/foto-10.jpg" alt="Decoración de boda con globos AMORA STUDIO" loading="lazy">
         <img src="fotos/foto-09.jpg" alt="Experiencia de boda AMORA STUDIO" loading="lazy">
         <img src="fotos/foto-01.jpg" alt="Detalle de boda AMORA STUDIO" loading="lazy">
       </div>
@@ -548,22 +548,22 @@
       <div class="panel-presentacion">
         <div class="presentacion__campos">
           <div class="campo">
-            <label for="presentacionAlbum">Ãlbum</label>
+            <label for="presentacionAlbum">Álbum</label>
             <select id="presentacionAlbum"></select>
           </div>
 
           <div class="campo">
             <label for="presentacionVelocidad">Velocidad</label>
             <select id="presentacionVelocidad">
-              <option value="2000">RÃ¡pida Â· 2 s</option>
-              <option value="3000" selected>Normal Â· 3 s</option>
-              <option value="5000">Pausada Â· 5 s</option>
-              <option value="8000">Muy lenta Â· 8 s</option>
+              <option value="2000">Rápida · 2 s</option>
+              <option value="3000" selected>Normal · 3 s</option>
+              <option value="5000">Pausada · 5 s</option>
+              <option value="8000">Muy lenta · 8 s</option>
             </select>
           </div>
 
           <div class="campo">
-            <label for="presentacionTransicion">TransiciÃ³n</label>
+            <label for="presentacionTransicion">Transición</label>
             <select id="presentacionTransicion">
               <option value="fundido" selected>Fundido</option>
               <option value="zoom">Acercamiento</option>
@@ -572,25 +572,25 @@
           </div>
 
           <div class="campo">
-            <label for="presentacionMusica">MÃºsica de fondo</label>
-            <label class="boton boton--archivo" for="presentacionMusica">ðŸŽµ Elegir archivo</label>
+            <label for="presentacionMusica">Música de fondo</label>
+            <label class="boton boton--archivo" for="presentacionMusica">🎵 Elegir archivo</label>
             <input type="file" id="presentacionMusica" accept="audio/*" hidden>
-            <p class="archivo-elegido" id="presentacionMusicaNombre">Sin mÃºsica Â· archivo local</p>
+            <p class="archivo-elegido" id="presentacionMusicaNombre">Sin música · archivo local</p>
           </div>
         </div>
 
         <div class="botonera botonera--izquierda">
-          <button id="btnIniciarPresentacion" class="boton boton--relleno" type="button">â–¶ Iniciar presentaciÃ³n</button>
+          <button id="btnIniciarPresentacion" class="boton boton--relleno" type="button">▶ Iniciar presentación</button>
         </div>
 
         <p class="nota-pie">
-          Atajos: â† â†’ para cambiar de foto, espacio para pausar y Esc para salir.
+          Atajos: ← → para cambiar de foto, espacio para pausar y Esc para salir.
         </p>
       </div>
     </section>
 
     <!-- ================================================================
-         07 Â· LIBRO DE FECHAS Y RECUERDOS
+         07 · LIBRO DE FECHAS Y RECUERDOS
          ================================================================ -->
     <section class="hoja" id="recuerdos">
       <div class="titulo-seccion">
@@ -601,7 +601,7 @@
 
       <p class="aviso">
         Guarda una fecha importante o un recuerdo: queda guardado en este navegador
-        <strong>sin conexiÃ³n</strong> y aquÃ­ estarÃ¡ siempre que vuelvas.
+        <strong>sin conexión</strong> y aquí estará siempre que vuelvas.
       </p>
 
       <div class="seccion-galeria">
@@ -612,7 +612,7 @@
 
       <form class="formulario-recuerdo" id="formRecuerdo" novalidate>
         <div class="campo">
-          <label for="campoTitulo">TÃ­tulo del recuerdo</label>
+          <label for="campoTitulo">Título del recuerdo</label>
           <input id="campoTitulo" name="titulo" type="text" maxlength="60"
                  placeholder="Nuestro aniversario" autocomplete="off" required>
         </div>
@@ -639,14 +639,14 @@
         </div>
 
         <div class="campo campo--ancho">
-          <label for="campoNota">Â¿QuÃ© quieres recordar?</label>
+          <label for="campoNota">¿Qué quieres recordar?</label>
           <textarea id="campoNota" name="nota" rows="2" maxlength="240"
-                    placeholder="El dÃ­a que bailamos hasta que saliÃ³ el sol..."></textarea>
+                    placeholder="El día que bailamos hasta que salió el sol..."></textarea>
         </div>
 
         <div class="campo campo--ancho formulario-recuerdo__pie">
           <p class="formulario-recuerdo__edicion" id="indicadorEdicion" hidden>
-            âœŽ Editando un recuerdo existente â€” modifÃ­calo y pulsa Â«ActualizarÂ»
+            ✎ Editando un recuerdo existente — modifícalo y pulsa «Actualizar»
           </p>
           <p class="formulario-recuerdo__error" id="formError" role="alert" hidden></p>
           <div class="botonera botonera--derecha">
@@ -660,24 +660,24 @@
       <div class="lista-cabecera">
         <span id="contadorRecuerdos">0 recuerdos guardados</span>
         <button class="enlace-plano" id="btnOrdenarRecuerdos" type="button" hidden>
-          Orden: prÃ³ximos primero
+          Orden: próximos primero
         </button>
       </div>
 
       <ul class="lista-recuerdos" id="listaRecuerdos"></ul>
 
       <p class="lista-vacia" id="listaVacia">
-        âœŽ TodavÃ­a no hay recuerdos. Â¡Guarda el primero con el formulario de arriba!
+        ✎ Todavía no hay recuerdos. ¡Guarda el primero con el formulario de arriba!
       </p>
 
       <p class="lista-pie" id="listaPie" hidden>
-        Los recuerdos se guardan solo en este navegador Â·
+        Los recuerdos se guardan solo en este navegador ·
         <button class="enlace-plano" id="btnBorrarTodo" type="button">borrar todos</button>
       </p>
     </section>
 
     <!-- ================================================================
-         08 Â· RECORDATORIOS DE MOMENTOS ESPECIALES
+         08 · RECORDATORIOS DE MOMENTOS ESPECIALES
          ================================================================ -->
     <section class="hoja" id="avisos">
       <div class="titulo-seccion">
@@ -687,17 +687,17 @@
       </div>
 
       <div class="avisos-intro">
-        <span class="avisos-intro__icono" aria-hidden="true">â™¡</span>
+        <span class="avisos-intro__icono" aria-hidden="true">♡</span>
         <div>
-          <h3>Que ningÃºn momento especial se te pase</h3>
+          <h3>Que ningún momento especial se te pase</h3>
           <p>Recibe avisos para prepararte para bodas, aniversarios, viajes y celebraciones.</p>
         </div>
       </div>
 
       <div class="seccion-galeria">
-        <img src="fotos/foto-09.jpg" alt="CelebraciÃ³n de boda AMORA STUDIO" loading="lazy">
+        <img src="fotos/foto-09.jpg" alt="Celebración de boda AMORA STUDIO" loading="lazy">
         <img src="fotos/foto-04.jpg" alt="Arco de boda iluminado AMORA STUDIO" loading="lazy">
-        <img src="fotos/foto-10.jpg" alt="DecoraciÃ³n de globos de boda AMORA STUDIO" loading="lazy">
+        <img src="fotos/foto-10.jpg" alt="Decoración de globos de boda AMORA STUDIO" loading="lazy">
       </div>
 
       <div class="panel-avisos">
@@ -705,7 +705,7 @@
           <h3>Configura tus avisos</h3>
           <p class="aviso-estado">Recordatorios: <span class="badge-aviso" id="estadoAvisos">Activos</span></p>
           <p class="aviso-estado aviso-estado--proximo" id="proximoAvisoCaja" role="status" aria-live="polite">
-            <strong>PrÃ³ximo aviso</strong><span id="proximoAviso">Buscando tu prÃ³ximo momentoâ€¦</span>
+            <strong>Próximo aviso</strong><span id="proximoAviso">Buscando tu próximo momento…</span>
           </p>
           <label class="campo-inline" for="minutosAviso">
             Avisarme antes
@@ -724,17 +724,17 @@
         </div>
 
         <div class="panel-avisos__lista">
-          <h3>Tus prÃ³ximos momentos</h3>
+          <h3>Tus próximos momentos</h3>
           <ul class="lista-proximas" id="listaProximas"></ul>
           <p class="lista-vacia" id="proximasVacio" hidden>
-            AÃºn no tienes fechas prÃ³ximas. Agrega una fecha especial en Â«Fechas y recuerdosÂ».
+            Aún no tienes fechas próximas. Agrega una fecha especial en «Fechas y recuerdos».
           </p>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         09 Â· MENSAJES DE INVITADOS
+         09 · MENSAJES DE INVITADOS
          ================================================================ -->
     <section class="hoja" id="mensajes">
       <div class="titulo-seccion">
@@ -745,7 +745,7 @@
 
       <p class="aviso">
         Familiares y amigos pueden grabar un audio, grabar un video corto o subir un archivo,
-        y acompaÃ±arlo con un mensaje escrito. Cada mensaje aparece al instante en el
+        y acompañarlo con un mensaje escrito. Cada mensaje aparece al instante en el
         muro del estudio, guardado solo en este dispositivo.
       </p>
 
@@ -763,15 +763,15 @@
         </div>
 
         <div class="campo">
-          <label for="mensajeRelacion">Â¿CÃ³mo conoces a los novios?</label>
+          <label for="mensajeRelacion">¿Cómo conoces a los novios?</label>
           <input id="mensajeRelacion" type="text" maxlength="60"
-                 placeholder="Familia, amistad, trabajoâ€¦" autocomplete="off">
+                 placeholder="Familia, amistad, trabajo…" autocomplete="off">
         </div>
 
         <div class="campo campo--ancho">
           <label for="mensajeTexto">Mensaje para los novios</label>
           <textarea id="mensajeTexto" rows="2" maxlength="400"
-                    placeholder="Que sean muy felicesâ€¦"></textarea>
+                    placeholder="Que sean muy felices…"></textarea>
         </div>
 
         <div class="campo campo--ancho">
@@ -779,15 +779,15 @@
             <p class="grabadora__titulo">Adjunta un audio o un video corto</p>
 
             <div class="grabadora__botones">
-              <button class="boton boton--grabar" type="button" id="btnGrabarAudio">ðŸŽ™ Grabar audio</button>
-              <button class="boton boton--grabar" type="button" id="btnGrabarVideo">ðŸŽ¥ Grabar video</button>
-              <label class="boton boton--archivo">ðŸ“Ž Subir archivo
+              <button class="boton boton--grabar" type="button" id="btnGrabarAudio">🎙 Grabar audio</button>
+              <button class="boton boton--grabar" type="button" id="btnGrabarVideo">🎥 Grabar video</button>
+              <label class="boton boton--archivo">📎 Subir archivo
                 <input id="inputMensajeArchivo" type="file" accept="audio/*,video/*" hidden>
               </label>
             </div>
 
             <p class="grabadora__estado" id="estadoGrabacion" role="status" aria-live="polite">
-              Sin archivo adjunto. Puedes grabar audio, video (mÃ¡x. 30 s) o subir un archivo de hasta 25 MB.
+              Sin archivo adjunto. Puedes grabar audio, video (máx. 30 s) o subir un archivo de hasta 25 MB.
             </p>
 
             <video id="videoPrevia" class="grabadora__video" playsinline muted hidden></video>
@@ -802,7 +802,7 @@
         <div class="campo campo--ancho formulario-recuerdo__pie">
           <p class="formulario-recuerdo__error" id="mensajeError" role="alert" hidden></p>
           <div class="botonera botonera--derecha">
-            <button class="boton boton--relleno" type="submit">ðŸ’Œ Enviar al muro</button>
+            <button class="boton boton--relleno" type="submit">💌 Enviar al muro</button>
           </div>
         </div>
       </form>
@@ -816,13 +816,13 @@
         <div class="rejilla-mensajes" id="listaMensajes"></div>
 
         <p class="lista-vacia" id="mensajesVacio">
-          TodavÃ­a no hay mensajes publicados. Â¡SÃ© la primera persona en dejar uno!
+          Todavía no hay mensajes publicados. ¡Sé la primera persona en dejar uno!
         </p>
       </div>
     </section>
 
     <!-- ================================================================
-         10 Â· CARTA DE INVITACIÃ“N
+         10 · CARTA DE INVITACIÓN
          ================================================================ -->
     <section class="hoja" id="carta">
       <div class="titulo-seccion">
@@ -832,7 +832,7 @@
       </div>
 
       <p class="aviso">
-        DiseÃ±a una invitaciÃ³n elegante y personalizada para compartir con tus invitados de forma digital.
+        Diseña una invitación elegante y personalizada para compartir con tus invitados de forma digital.
       </p>
 
       <div class="seccion-galeria">
@@ -845,7 +845,7 @@
         <div class="campo">
           <label for="cartaNovios">Nombres de los novios</label>
           <input id="cartaNovios" type="text" maxlength="60" required
-                 placeholder="Ej. Valentina y SebastiÃ¡n" autocomplete="off">
+                 placeholder="Ej. Valentina y Sebastián" autocomplete="off">
         </div>
 
         <div class="campo">
@@ -866,7 +866,7 @@
         <div class="campo">
           <label for="cartaLugar">Lugar del evento</label>
           <input id="cartaLugar" type="text" maxlength="90"
-                 placeholder="Ej. JardÃ­n Los Ãlamos, Cuernavaca" autocomplete="off">
+                 placeholder="Ej. Jardín Los Álamos, Cuernavaca" autocomplete="off">
         </div>
 
         <div class="campo campo--ancho formulario-recuerdo__pie">
@@ -875,22 +875,22 @@
       </form>
 
       <article class="carta" id="cartaTarjeta" aria-live="polite">
-        <span class="carta__esquina carta__esquina--no" aria-hidden="true">â§</span>
-        <span class="carta__esquina carta__esquina--ne" aria-hidden="true">â¦</span>
-        <span class="carta__esquina carta__esquina--so" aria-hidden="true">â¦</span>
-        <span class="carta__esquina carta__esquina--se" aria-hidden="true">â§</span>
+        <span class="carta__esquina carta__esquina--no" aria-hidden="true">❧</span>
+        <span class="carta__esquina carta__esquina--ne" aria-hidden="true">❦</span>
+        <span class="carta__esquina carta__esquina--so" aria-hidden="true">❦</span>
+        <span class="carta__esquina carta__esquina--se" aria-hidden="true">❧</span>
 
         <p class="carta__sello" aria-hidden="true" id="cartaSello">A</p>
         <p class="carta__convite">Nuestra boda</p>
-        <p class="carta__linea" id="cartaDirige">Con la bendiciÃ³n de nuestras familias</p>
+        <p class="carta__linea" id="cartaDirige">Con la bendición de nuestras familias</p>
 
-        <h3 class="carta__novios" id="cartaTitulo">Valentina &amp; SebastiÃ¡n</h3>
+        <h3 class="carta__novios" id="cartaTitulo">Valentina &amp; Sebastián</h3>
 
         <p class="carta__texto" id="cartaCuerpo"></p>
 
         <div class="carta__divisor" aria-hidden="true">
           <span class="carta__divisor-hilo"></span>
-          <span class="carta__divisor-nudo">â€</span>
+          <span class="carta__divisor-nudo">❀</span>
           <span class="carta__divisor-hilo"></span>
         </div>
 
@@ -900,20 +900,20 @@
 
         <div class="carta__qr" id="cartaQrCaja" hidden>
           <span class="carta__qr-codigo" id="cartaQr"></span>
-          <p class="carta__qr-pie">Escanea el cÃ³digo con la cÃ¡mara del celular</p>
+          <p class="carta__qr-pie">Escanea el código con la cámara del celular</p>
           <a class="carta__qr-destino" id="cartaQrDestino" target="_blank" rel="noopener" hidden></a>
           <p class="carta__qr-aviso" id="cartaQrAviso" hidden></p>
         </div>
 
         <p class="carta__estudio">
-          ProducciÃ³n y decoraciÃ³n Â· AMORA STUDIO
+          Producción y decoración · AMORA STUDIO
         </p>
       </article>
 
       <div class="botonera">
-        <button id="btnGenerarCarta" class="boton boton--relleno" type="button">âœ‰ Generar carta</button>
-        <button id="btnDescargarCarta" class="boton" type="button">â¬‡ Descargar .txt</button>
-        <button id="btnImprimirCarta" class="boton" type="button">ðŸ–¨ Imprimir / PDF</button>
+        <button id="btnGenerarCarta" class="boton boton--relleno" type="button">✉ Generar carta</button>
+        <button id="btnDescargarCarta" class="boton" type="button">⬇ Descargar .txt</button>
+        <button id="btnImprimirCarta" class="boton" type="button">🖨 Imprimir / PDF</button>
       </div>
 
       <p class="nota-pie">
@@ -923,29 +923,29 @@
     </section>
 
     <!-- ================================================================
-         11 Â· CÃPSULA DEL TIEMPO
+         11 · CÁPSULA DEL TIEMPO
          ================================================================ -->
     <section class="hoja" id="capsula">
       <div class="titulo-seccion">
         <span class="linea" aria-hidden="true"></span>
-        <h2>CÃ¡psula del tiempo</h2>
+        <h2>Cápsula del tiempo</h2>
         <span class="linea" aria-hidden="true"></span>
       </div>
 
       <p class="aviso">
-        Guarda fotografÃ­as, mensajes y recuerdos para abrirlos juntos en una fecha futura.
-        Hasta ese dÃ­a, la cÃ¡psula permanece sellada.
+        Guarda fotografías, mensajes y recuerdos para abrirlos juntos en una fecha futura.
+        Hasta ese día, la cápsula permanece sellada.
       </p>
 
       <div class="seccion-galeria">
-        <img src="fotos/foto-10.jpg" alt="Recuerdos y decoraciÃ³n de boda AMORA STUDIO" loading="lazy">
+        <img src="fotos/foto-10.jpg" alt="Recuerdos y decoración de boda AMORA STUDIO" loading="lazy">
         <img src="fotos/foto-01.jpg" alt="Recuerdo de boda AMORA STUDIO" loading="lazy">
         <img src="fotos/foto-11.jpg" alt="Pareja en su boda AMORA STUDIO" loading="lazy">
       </div>
 
       <form class="formulario-recuerdo formulario-capsula" id="formCapsula" novalidate>
         <div class="campo">
-          <label for="capsulaTitulo">TÃ­tulo de la cÃ¡psula</label>
+          <label for="capsulaTitulo">Título de la cápsula</label>
           <input id="capsulaTitulo" type="text" maxlength="70" required
                  placeholder="Para nuestro quinto aniversario" autocomplete="off">
         </div>
@@ -958,54 +958,54 @@
         <div class="campo campo--ancho">
           <label for="capsulaMensaje">Mensaje para el futuro</label>
           <textarea id="capsulaMensaje" rows="3" maxlength="800"
-                    placeholder="Queridos nosotros dentro de cinco aÃ±osâ€¦"></textarea>
+                    placeholder="Queridos nosotros dentro de cinco años…"></textarea>
         </div>
 
         <div class="campo campo--ancho">
-          <label for="capsulaFotos">FotografÃ­as para guardar (mÃ¡ximo 12)</label>
+          <label for="capsulaFotos">Fotografías para guardar (máximo 12)</label>
           <input id="capsulaFotos" type="file" accept="image/*" multiple class="input-archivo">
         </div>
 
         <div class="campo campo--ancho formulario-recuerdo__pie">
           <p class="formulario-recuerdo__error" id="capsulaError" role="alert" hidden></p>
           <div class="botonera botonera--derecha">
-            <button class="boton boton--relleno" type="submit">ðŸ”’ Sellar cÃ¡psula</button>
+            <button class="boton boton--relleno" type="submit">🔒 Sellar cápsula</button>
           </div>
         </div>
       </form>
 
       <div class="lista-cabecera">
-        <span>CÃ¡psulas guardadas</span>
-        <span id="contadorCapsulas">0 cÃ¡psulas</span>
+        <span>Cápsulas guardadas</span>
+        <span id="contadorCapsulas">0 cápsulas</span>
       </div>
 
       <div class="lista-capsulas" id="listaCapsulas"></div>
 
       <p class="lista-vacia" id="capsulasVacio">
-        TodavÃ­a no has sellado ninguna cÃ¡psula. Escribe un mensaje, elige una fecha futura
+        Todavía no has sellado ninguna cápsula. Escribe un mensaje, elige una fecha futura
         y guarda las fotos que quieras reencontrar.
       </p>
     </section>
 
     <!-- ================================================================
-         08 Â· UBICACIÃ“N Â· mapa de geolocalizaciÃ³n y cÃ³mo llegar
+         08 · UBICACIÓN · mapa de geolocalización y cómo llegar
          ================================================================ -->
     <section class="hoja ubicacion" id="ubicacion">
       <div class="titulo-seccion">
         <span class="linea" aria-hidden="true"></span>
-        <h2>Nuestra ubicaciÃ³n</h2>
+        <h2>Nuestra ubicación</h2>
         <span class="linea" aria-hidden="true"></span>
       </div>
 
       <p class="aviso">
-        VisÃ­tanos en FOTO MENDEZ, 21 de Marzo, Las AmÃ©ricas. Atendemos con cita previa
-        para conocer tu idea y diseÃ±ar juntos tu celebraciÃ³n.
+        Visítanos en FOTO MENDEZ, 21 de Marzo, Las Américas. Atendemos con cita previa
+        para conocer tu idea y diseñar juntos tu celebración.
       </p>
 
       <div class="ubicacion__rejilla">
         <div class="ubicacion__mapa">
           <iframe
-            title="Mapa de AMORA STUDIO en FOTO MENDEZ, BenemÃ©rito de las AmÃ©ricas, Chiapas"
+            title="Mapa de AMORA STUDIO en FOTO MENDEZ, Benemérito de las Américas, Chiapas"
             src="https://maps.google.com/maps?q=FOTO%20MENDEZ%2C%2021%20de%20Marzo%2C%20Las%20Am%C3%A9ricas%2C%20Benem%C3%A9rito%20de%20las%20Am%C3%A9ricas%2C%20Chis.&amp;z=16&amp;output=embed"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
@@ -1014,17 +1014,17 @@
           <p class="ubicacion__etiqueta">ESTUDIO AMORA</p>
           <h3>FOTO MENDEZ</h3>
           <address>
-            21 de Marzo, Las AmÃ©ricas<br>
-            29955 BenemÃ©rito de las AmÃ©ricas, Chis.
+            21 de Marzo, Las Américas<br>
+            29955 Benemérito de las Américas, Chis.
           </address>
           <p class="ubicacion__nota">
-            Citas por telÃ©fono o WhatsApp antes de tu visita. TambiÃ©n podemos
-            coordinar una videollamada si estÃ¡s fuera de la regiÃ³n.
-            Si el mapa no carga sin conexiÃ³n, usa el botÃ³n Â«CÃ³mo llegarÂ».
+            Citas por teléfono o WhatsApp antes de tu visita. También podemos
+            coordinar una videollamada si estás fuera de la región.
+            Si el mapa no carga sin conexión, usa el botón «Cómo llegar».
           </p>
           <div class="botonera botonera--izquierda">
             <a class="boton boton--relleno" href="https://maps.app.goo.gl/X2Uw1DumbLFZehBs5?g_st=aw"
-               target="_blank" rel="noopener noreferrer">CÃ³mo llegar</a>
+               target="_blank" rel="noopener noreferrer">Cómo llegar</a>
             <a class="boton" href="tel:7773128890">Llamar al estudio</a>
           </div>
         </div>
@@ -1034,27 +1034,27 @@
   </main>
 
   <!-- ==================================================================
-       BLOQUE E Â· PIE DE PÃGINA DE LA EMPRESA
+       BLOQUE E · PIE DE PÁGINA DE LA EMPRESA
        ================================================================== -->
-  <footer class="pie"><div class="pie__marca"><strong>AMORA STUDIO</strong><span>Momentos Ãºnicos, recuerdos eternos.</span></div>
+  <footer class="pie"><div class="pie__marca"><strong>AMORA STUDIO</strong><span>Momentos únicos, recuerdos eternos.</span></div>
     <div class="pie__columnas">
       <div class="pie__columna">
         <p class="pie__monograma" aria-hidden="true">A</p>
         <p class="pie__empresa"><strong>AMORA STUDIO</strong></p>
         <p class="pie__oficio">
-          Estudio de bodas desde 2017 Â· ProducciÃ³n en sitio, decoraciÃ³n de diseÃ±o
+          Estudio de bodas desde 2017 · Producción en sitio, decoración de diseño
           propio y experiencias digitales para conservar cada recuerdo.
         </p>
-        <p class="pie__ornamento" aria-hidden="true">â¦</p>
+        <p class="pie__ornamento" aria-hidden="true">❦</p>
       </div>
 
       <div class="pie__columna">
         <h3 class="pie__titulo">Estudio</h3>
-        <p id="editaPieDireccion">Ãvila Camacho 1420, Col. Reforma</p>
+        <p id="editaPieDireccion">Ávila Camacho 1420, Col. Reforma</p>
         <p id="editaPieCiudad">Cuernavaca, Morelos</p>
         <p>Tel. <a href="tel:7773128890" id="editaPieTelefono">777 312 8890</a></p>
-        <p id="editaPieHorario">Lunes a sÃ¡bado Â· 10:00â€“19:00</p>
-        <p id="editaPieCitas">Citas por Monserrat Ãvila</p>
+        <p id="editaPieHorario">Lunes a sábado · 10:00–19:00</p>
+        <p id="editaPieCitas">Citas por Monserrat Ávila</p>
       </div>
 
       <div class="pie__columna">
@@ -1062,43 +1062,43 @@
         <ul class="pie__enlaces">
           <li><a href="#estudio">Paquetes y precios</a></li>
 
-          <li><a href="#collage">Ãlbum AMORA</a></li>
-          <li><a href="#albumes">Ãlbumes por momentos</a></li>
+          <li><a href="#collage">Álbum AMORA</a></li>
+          <li><a href="#albumes">Álbumes por momentos</a></li>
           <li><a href="#recuerdos">Fechas especiales</a></li>
           <li><a href="#avisos">Avisos por minutos</a></li>
           <li><a href="#mensajes">Mensajes de invitados</a></li>
           <li><a href="#carta">Experiencia digital</a></li>
-          <li><a href="#capsula">CÃ¡psula del tiempo</a></li>
-          <li><a href="#ubicacion">UbicaciÃ³n y mapa</a></li>
+          <li><a href="#capsula">Cápsula del tiempo</a></li>
+          <li><a href="#ubicacion">Ubicación y mapa</a></li>
         </ul>
       </div>
 
       <div class="pie__columna">
         <h3 class="pie__titulo">Tu visita</h3>
         <p>Visitas al estudio: <strong id="visitas">0</strong></p>
-        <p class="pie__nota">ðŸ”’ El sitio funciona sin conexiÃ³n y todo se guarda en tu propio dispositivo.</p>
+        <p class="pie__nota">🔒 El sitio funciona sin conexión y todo se guarda en tu propio dispositivo.</p>
       </div>
     </div>
 
     <p class="pie__legal">
-      AMORA STUDIO permite consultar experiencias y conservar informaciÃ³n localmente. Algunas funciones de publicaciÃ³n y sincronizaciÃ³n requieren conexiÃ³n.
+      AMORA STUDIO permite consultar experiencias y conservar información localmente. Algunas funciones de publicación y sincronización requieren conexión.
     </p>
   </footer>
 
   <!-- ==================================================================
-       BLOQUE F Â· CAPAS A PANTALLA COMPLETA
+       BLOQUE F · CAPAS A PANTALLA COMPLETA
        ================================================================== -->
   <div class="presentacion" id="presentacionOverlay" role="dialog" aria-modal="true"
-       aria-label="Modo presentaciÃ³n de recuerdos" hidden>
+       aria-label="Modo presentación de recuerdos" hidden>
     <div class="presentacion__escena" id="presentacionEscena">
       <img id="presentacionImagen" alt="">
       <p class="presentacion__pie" id="presentacionPie"></p>
     </div>
 
     <div class="presentacion__barra">
-      <button class="presentacion__boton" id="btnPresAnterior" type="button" aria-label="FotografÃ­a anterior">â€¹</button>
-      <button class="presentacion__boton" id="btnPresPausa" type="button" aria-label="Pausar presentaciÃ³n">â¸ Pausa</button>
-      <button class="presentacion__boton" id="btnPresSiguiente" type="button" aria-label="FotografÃ­a siguiente">â€º</button>
+      <button class="presentacion__boton" id="btnPresAnterior" type="button" aria-label="Fotografía anterior">‹</button>
+      <button class="presentacion__boton" id="btnPresPausa" type="button" aria-label="Pausar presentación">⏸ Pausa</button>
+      <button class="presentacion__boton" id="btnPresSiguiente" type="button" aria-label="Fotografía siguiente">›</button>
 
       <span class="presentacion__contador" id="presentacionContador">1 / 8</span>
 
@@ -1112,13 +1112,13 @@
         </select>
       </label>
 
-      <button class="presentacion__boton" id="btnPresPantalla" type="button">â›¶ Pantalla completa</button>
-      <button class="presentacion__boton presentacion__cerrar" id="btnPresCerrar" type="button">âœ• Cerrar</button>
+      <button class="presentacion__boton" id="btnPresPantalla" type="button">⛶ Pantalla completa</button>
+      <button class="presentacion__boton presentacion__cerrar" id="btnPresCerrar" type="button">✕ Cerrar</button>
     </div>
   </div>
 
-  <div class="visor" id="visorOverlay" role="dialog" aria-modal="true" aria-label="FotografÃ­a ampliada" hidden>
-    <button class="visor__cerrar" id="btnCerrarVisor" type="button" aria-label="Cerrar fotografÃ­a">âœ•</button>
+  <div class="visor" id="visorOverlay" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" hidden>
+    <button class="visor__cerrar" id="btnCerrarVisor" type="button" aria-label="Cerrar fotografía">✕</button>
     <figure class="visor__figura">
       <img id="visorImagen" alt="">
       <figcaption id="visorPie"></figcaption>
@@ -1126,40 +1126,40 @@
   </div>
 
   <button class="volver-arriba" id="btnVolverArriba" type="button"
-          aria-label="Volver arriba" title="Volver arriba" hidden>â†‘</button>
+          aria-label="Volver arriba" title="Volver arriba" hidden>↑</button>
 
   <!-- ==================================================================
-       PANEL DE EDICIÃ“N (CMS) â€” cambia textos e imÃ¡genes de toda la pÃ¡gina
+       PANEL DE EDICIÓN (CMS) — cambia textos e imágenes de toda la página
        ================================================================== -->
   <button class="editor-fab" id="btnEditor" type="button"
           aria-controls="panelEditor" aria-expanded="false"
-          title="Editar textos e imÃ¡genes de la pÃ¡gina">âœï¸<span>Editar</span></button>
+          title="Editar textos e imágenes de la página">✏️<span>Editar</span></button>
 
   <aside class="editor-panel" id="panelEditor" hidden
-         aria-label="Panel de ediciÃ³n de AMORA STUDIO">
+         aria-label="Panel de edición de AMORA STUDIO">
     <div class="editor-panel__cabecera">
       <div class="editor-panel__marca">
         <span class="editor-panel__sello" aria-hidden="true">A</span>
         <div>
-          <p>AMORA Â· CMS</p>
-          <h2>Editar la pÃ¡gina</h2>
+          <p>AMORA · CMS</p>
+          <h2>Editar la página</h2>
         </div>
       </div>
       <button class="editor-panel__cerrar" id="btnCerrarEditor" type="button"
-              aria-label="Cerrar el panel de ediciÃ³n">âœ•</button>
+              aria-label="Cerrar el panel de edición">✕</button>
     </div>
 
     <p class="editor-panel__ayuda">
-      Escribe y el cambio se ve <strong>al instante</strong> en la pÃ¡gina.
-      Todo se guarda en <strong>este navegador</strong> (no se envÃ­a a ningÃºn servidor).
-      Usa <strong>Restablecer</strong> cuando quieras volver al diseÃ±o original.
+      Escribe y el cambio se ve <strong>al instante</strong> en la página.
+      Todo se guarda en <strong>este navegador</strong> (no se envía a ningún servidor).
+      Usa <strong>Restablecer</strong> cuando quieras volver al diseño original.
     </p>
 
     <div class="editor-panel__pestanas" role="tablist" aria-label="Secciones del editor">
-      <button class="editor-tab editor-tab--activo" data-pestana="textos" type="button" role="tab">âœï¸ Textos</button>
-      <button class="editor-tab" data-pestana="imagenes" type="button" role="tab">ðŸ–¼ï¸ ImÃ¡genes</button>
-      <button class="editor-tab" data-pestana="carta" type="button" role="tab">ðŸŽ¨ Carta</button>
-      <button class="editor-tab" data-pestana="ajustes" type="button" role="tab">âš™ï¸ Ajustes</button>
+      <button class="editor-tab editor-tab--activo" data-pestana="textos" type="button" role="tab">✍️ Textos</button>
+      <button class="editor-tab" data-pestana="imagenes" type="button" role="tab">🖼️ Imágenes</button>
+      <button class="editor-tab" data-pestana="carta" type="button" role="tab">🎨 Carta</button>
+      <button class="editor-tab" data-pestana="ajustes" type="button" role="tab">⚙️ Ajustes</button>
     </div>
 
     <div class="editor-panel__cuerpo">
@@ -1170,25 +1170,25 @@
         <details class="editor-grupo" open>
           <summary>Mantenimiento</summary>
           <div class="editor-grupo__cuerpo">
-            <p class="editor-nota" id="editorResumen">Cargandoâ€¦</p>
+            <p class="editor-nota" id="editorResumen">Cargando…</p>
             <button class="editor-boton editor-boton--peligro" id="btnRestablecerTodo" type="button">
-              ðŸ§¹ Restablecer todo (textos, imÃ¡genes y productos)
+              🧹 Restablecer todo (textos, imágenes y productos)
             </button>
             <p class="editor-nota">
               Restablecer borra lo que hayas cambiado en este navegador y devuelve
-              el diseÃ±o original de AMORA STUDIO.
+              el diseño original de AMORA STUDIO.
             </p>
           </div>
         </details>
 
         <details class="editor-grupo" open>
-          <summary>CÃ³mo funciona</summary>
+          <summary>Cómo funciona</summary>
           <div class="editor-grupo__cuerpo">
             <ol class="editor-lista">
-              <li><strong>Textos:</strong> escribe en el campo y el pÃ¡rrafo cambia en la pÃ¡gina.</li>
-              <li><strong>ImÃ¡genes:</strong> pulsa Â«Subir fotoÂ» y elige un archivo de tu equipo; se recorta al tamaÃ±o ideal y se guarda.</li>
-              <li><strong>Contenido visual:</strong> actualiza textos e imÃ¡genes de las secciones para mantener la identidad de AMORA STUDIO.</li>
-              <li><strong>Cerrar:</strong> el botÃ³n âœï¸ de la esquina vuelve a abrir este panel cuando quieras.</li>
+              <li><strong>Textos:</strong> escribe en el campo y el párrafo cambia en la página.</li>
+              <li><strong>Imágenes:</strong> pulsa «Subir foto» y elige un archivo de tu equipo; se recorta al tamaño ideal y se guarda.</li>
+              <li><strong>Contenido visual:</strong> actualiza textos e imágenes de las secciones para mantener la identidad de AMORA STUDIO.</li>
+              <li><strong>Cerrar:</strong> el botón ✏️ de la esquina vuelve a abrir este panel cuando quieras.</li>
             </ol>
           </div>
         </details>
@@ -1224,7 +1224,7 @@
         var oscuro = document.documentElement.getAttribute('data-tema') === 'oscuro';
         boton.setAttribute('aria-pressed', oscuro ? 'true' : 'false');
         boton.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-        icono.textContent = oscuro ? 'â˜€' : 'â˜¾';
+        icono.textContent = oscuro ? '☀' : '☾';
         texto.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', oscuro ? '#17151a' : '#f8f1eb');
@@ -1244,28 +1244,28 @@
   <script src="amora-integral.js"></script>
 
   <!-- Reproductor musical global AMORA STUDIO -->
-  <aside class="amora-music" id="amoraMusicPanel" aria-label="MÃºsica de AMORA STUDIO">
+  <aside class="amora-music" id="amoraMusicPanel" aria-label="Música de AMORA STUDIO">
     <div class="amora-music__top">
-      <div class="amora-music__brand"><span class="amora-music__note" aria-hidden="true">â™«</span><span>AMORA MUSIC</span></div>
-      <button class="amora-music__close" id="amoraMusicClose" type="button" aria-label="Quitar reproductor" title="Quitar reproductor">Ã—</button>
+      <div class="amora-music__brand"><span class="amora-music__note" aria-hidden="true">♫</span><span>AMORA MUSIC</span></div>
+      <button class="amora-music__close" id="amoraMusicClose" type="button" aria-label="Quitar reproductor" title="Quitar reproductor">×</button>
     </div>
     <div class="amora-music__track">
-      <div class="amora-music__art" aria-hidden="true">â™ª</div>
-      <div class="amora-music__info"><strong id="amoraMusicTitle">Te esperaba</strong><span id="amoraMusicArtist">Carlos Rivera</span><span id="amoraMusicSubtitle">ReproducciÃ³n directa Â· incluida en AMORA</span></div>
+      <div class="amora-music__art" aria-hidden="true">♪</div>
+      <div class="amora-music__info"><strong id="amoraMusicTitle">Te esperaba</strong><span id="amoraMusicArtist">Carlos Rivera</span><span id="amoraMusicSubtitle">Reproducción directa · incluida en AMORA</span></div>
     </div>
-    <div class="amora-music__carousel" aria-label="Elegir melodÃ­a">
-      <button type="button" class="amora-music__arrow" id="amoraMusicPrev" aria-label="MelodÃ­a anterior">â€¹</button>
+    <div class="amora-music__carousel" aria-label="Elegir melodía">
+      <button type="button" class="amora-music__arrow" id="amoraMusicPrev" aria-label="Melodía anterior">‹</button>
       <button type="button" class="amora-music__choice is-active" data-amora-track="0" aria-current="true">Te esperaba</button>
-      <button type="button" class="amora-music__choice" data-amora-track="1" aria-current="false">Todo cambiÃ³</button>
-      <button type="button" class="amora-music__choice" data-amora-track="2" aria-current="false">Â¿QuÃ© mÃ¡s puedo pedir?</button>
+      <button type="button" class="amora-music__choice" data-amora-track="1" aria-current="false">Todo cambió</button>
+      <button type="button" class="amora-music__choice" data-amora-track="2" aria-current="false">¿Qué más puedo pedir?</button>
       <button type="button" class="amora-music__choice" data-amora-track="3" aria-current="false">Solo con verte</button>
-      <button type="button" class="amora-music__arrow" id="amoraMusicNext" aria-label="MelodÃ­a siguiente">â€º</button>
+      <button type="button" class="amora-music__arrow" id="amoraMusicNext" aria-label="Melodía siguiente">›</button>
     </div>
-    <div class="amora-music__timeline"><span id="amoraMusicCurrent">0:00</span><input id="amoraMusicSeek" type="range" min="0" max="100" value="0" aria-label="PosiciÃ³n de la canciÃ³n"><span id="amoraMusicDuration">0:00</span></div>
-    <div class="amora-music__controls"><button class="amora-music__play" id="amoraMusicPlay" type="button"><span id="amoraMusicPlayIcon" aria-hidden="true">â–¶</span><span id="amoraMusicPlayLabel">Reproducir</span></button><label class="amora-music__volume" for="amoraMusicVolume">Volumen <input id="amoraMusicVolume" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volumen"></label></div>
+    <div class="amora-music__timeline"><span id="amoraMusicCurrent">0:00</span><input id="amoraMusicSeek" type="range" min="0" max="100" value="0" aria-label="Posición de la canción"><span id="amoraMusicDuration">0:00</span></div>
+    <div class="amora-music__controls"><button class="amora-music__play" id="amoraMusicPlay" type="button"><span id="amoraMusicPlayIcon" aria-hidden="true">▶</span><span id="amoraMusicPlayLabel">Reproducir</span></button><label class="amora-music__volume" for="amoraMusicVolume">Volumen <input id="amoraMusicVolume" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volumen"></label></div>
     <audio id="amoraMusicAudio" preload="none"></audio>
   </aside>
-  <button class="amora-music-reopen" id="amoraMusicReopen" type="button" hidden aria-label="Abrir reproductor musical">â™« MÃºsica</button>
+  <button class="amora-music-reopen" id="amoraMusicReopen" type="button" hidden aria-label="Abrir reproductor musical">♫ Música</button>
   <div class="amora-flotantes" id="amoraFlotantes" aria-hidden="true"></div>
   <script>
     /* Corazones y burbujas flotantes: decorado ambiental sin interferir. */
@@ -1277,7 +1277,7 @@
         var corazon = i % 2 === 0;
         var el = document.createElement(corazon ? 'span' : 'span');
         el.className = 'amora-flotante amora-flotante--' + (corazon ? 'corazon' : 'burbuja');
-        el.textContent = corazon ? 'â™¥' : '';
+        el.textContent = corazon ? '♥' : '';
         var tam = corazon ? (12 + Math.random() * 16) : (10 + Math.random() * 18);
         if (corazon) { el.style.fontSize = tam + 'px'; el.style.color = colores[i % colores.length]; }
         else { el.style.width = tam + 'px'; el.style.height = tam + 'px'; }
@@ -1290,7 +1290,7 @@
     })();
   </script>
   <script>
-    /* Splash de bienvenida: una vez por sesiÃ³n, sin bloquear la navegaciÃ³n. */
+    /* Splash de bienvenida: una vez por sesión, sin bloquear la navegación. */
     (function () {
       var splash = document.getElementById('splashAmora');
       if (!splash) return;
