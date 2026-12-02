@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="AMORA STUDIO">
-  <title>Acceso de clientes · AMORA STUDIO</title>
+  <title>Acceso de clientes Â· AMORA STUDIO</title>
   <meta name="theme-color" content="#352a35">
   <link rel="icon" href="icons/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -18,7 +18,7 @@
 </head>
 <body class="cuenta-pagina">
 
-  <div class="conexion-barra" id="barraConexion">En línea</div>
+  <div class="conexion-barra" id="barraConexion">En lÃ­nea</div>
 
   <header class="cuenta-header">
     <a class="cuenta-marca" href="index.html">
@@ -27,7 +27,7 @@
     </a>
     <nav class="cuenta-nav">
       <button class="tema-boton tema-boton--cuenta" id="btnTemaCuenta" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
-        <span id="iconoTemaCuenta" aria-hidden="true">☾</span><span id="textoTemaCuenta">Modo oscuro</span>
+        <span id="iconoTemaCuenta" aria-hidden="true">â˜¾</span><span id="textoTemaCuenta">Modo oscuro</span>
       </button>
       <a href="index.html">Volver al sitio</a>
     </nav>
@@ -38,16 +38,16 @@
     <!-- LOGIN -->
     <section class="acceso-panel" id="panelLogin">
       <h1 class="acceso-panel__titulo">Acceso de clientes</h1>
-      <p class="acceso-panel__sub">Inicia sesión para consultar tus solicitudes y notificaciones.</p>
+      <p class="acceso-panel__sub">Inicia sesiÃ³n para consultar tus solicitudes y notificaciones.</p>
 
       <form id="formLogin" novalidate>
         <div class="campo-cuenta">
-          <label for="loginEmail">Correo electrónico</label>
+          <label for="loginEmail">Correo electrÃ³nico</label>
           <input id="loginEmail" type="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
         </div>
         <div class="campo-cuenta">
-          <label for="loginPassword">Contraseña</label>
-          <input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+          <label for="loginPassword">ContraseÃ±a</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="MÃ­nimo 6 caracteres">
         </div>
         <button class="boton-cuenta" type="submit" id="btnLogin">Entrar</button>
       </form>
@@ -55,31 +55,31 @@
       <div class="cuenta-aviso" id="avisoLogin" role="alert"></div>
 
       <p class="cuenta-cambiar">
-        ¿Aún no tienes cuenta? <a href="#" id="irRegistro">Crear una cuenta</a>
+        Â¿AÃºn no tienes cuenta? <a href="#" id="irRegistro">Crear una cuenta</a>
       </p>
     </section>
 
     <!-- REGISTRO -->
     <section class="acceso-panel" id="panelRegistro" hidden>
       <h1 class="acceso-panel__titulo">Crear cuenta</h1>
-      <p class="acceso-panel__sub">Regístrate para solicitar cotizaciones y dar seguimiento a tu evento.</p>
+      <p class="acceso-panel__sub">RegÃ­strate para solicitar cotizaciones y dar seguimiento a tu evento.</p>
 
       <form id="formRegistro" novalidate>
         <div class="campo-cuenta">
           <label for="regNombre">Nombre completo</label>
-          <input id="regNombre" type="text" autocomplete="name" required maxlength="80" placeholder="Ej. Mariana López">
+          <input id="regNombre" type="text" autocomplete="name" required maxlength="80" placeholder="Ej. Mariana LÃ³pez">
         </div>
         <div class="campo-cuenta">
-          <label for="regEmail">Correo electrónico</label>
+          <label for="regEmail">Correo electrÃ³nico</label>
           <input id="regEmail" type="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
         </div>
         <div class="campo-cuenta">
-          <label for="regPassword">Contraseña</label>
-          <input id="regPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo 6 caracteres">
+          <label for="regPassword">ContraseÃ±a</label>
+          <input id="regPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="MÃ­nimo 6 caracteres">
         </div>
         <div class="campo-cuenta">
-          <label for="regPassword2">Confirmar contraseña</label>
-          <input id="regPassword2" type="password" autocomplete="new-password" required minlength="6" placeholder="Repite la contraseña">
+          <label for="regPassword2">Confirmar contraseÃ±a</label>
+          <input id="regPassword2" type="password" autocomplete="new-password" required minlength="6" placeholder="Repite la contraseÃ±a">
         </div>
         <button class="boton-cuenta" type="submit" id="btnRegistro">Crear mi cuenta</button>
       </form>
@@ -87,7 +87,7 @@
       <div class="cuenta-aviso" id="avisoRegistro" role="alert"></div>
 
       <p class="cuenta-cambiar">
-        ¿Ya tienes cuenta? <a href="#" id="irLogin">Iniciar sesión</a>
+        Â¿Ya tienes cuenta? <a href="#" id="irLogin">Iniciar sesiÃ³n</a>
       </p>
     </section>
 
@@ -124,14 +124,14 @@
         elemento.textContent = '';
       }
 
-      /* ---------- Conexión ---------- */
+      /* ---------- ConexiÃ³n ---------- */
       function actualizarConexion() {
         const barra = $('barraConexion');
         if (navigator.onLine) {
-          barra.textContent = 'En línea · conectado al servidor de AMORA STUDIO';
+          barra.textContent = 'En lÃ­nea Â· conectado al servidor de AMORA STUDIO';
           barra.classList.remove('offline');
         } else {
-          barra.textContent = 'Sin conexión · algunas acciones no estarán disponibles';
+          barra.textContent = 'Sin conexiÃ³n Â· algunas acciones no estarÃ¡n disponibles';
           barra.classList.add('offline');
         }
       }
@@ -154,7 +154,7 @@
         $('loginEmail').focus();
       });
 
-      /* ---------- Ir al panel según rol ---------- */
+      /* ---------- Ir al panel segÃºn rol ---------- */
       function irAlPanel(user) {
         const rol = (user && user.rol) || (user && user.role) || 'client';
         if (rol === 'admin') {
@@ -174,13 +174,13 @@
         const password = $('loginPassword').value;
 
         if (!email || !password) {
-          mostrarAvisoPanel(aviso, 'Escribe tu correo y contraseña.', 'error');
+          mostrarAvisoPanel(aviso, 'Escribe tu correo y contraseÃ±a.', 'error');
           return;
         }
 
         const boton = $('btnLogin');
         boton.disabled = true;
-        boton.textContent = 'Entrando…';
+        boton.textContent = 'Entrandoâ€¦';
 
         const result = await window.AMORA_API.login(email, password);
 
@@ -188,11 +188,11 @@
         boton.textContent = 'Entrar';
 
         if (result.success) {
-          avisar('¡Bienvenido de nuevo!', 'ok');
+          avisar('Â¡Bienvenido de nuevo!', 'ok');
           const user = result.data.user || {};
           setTimeout(() => irAlPanel(user), 500);
         } else {
-          mostrarAvisoPanel(aviso, result.error || 'No se pudo iniciar sesión.', 'error');
+          mostrarAvisoPanel(aviso, result.error || 'No se pudo iniciar sesiÃ³n.', 'error');
         }
       });
 
@@ -212,21 +212,21 @@
           return;
         }
         if (!email) {
-          mostrarAvisoPanel(aviso, 'Escribe tu correo electrónico.', 'error');
+          mostrarAvisoPanel(aviso, 'Escribe tu correo electrÃ³nico.', 'error');
           return;
         }
         if (pass.length < 6) {
-          mostrarAvisoPanel(aviso, 'La contraseña debe tener al menos 6 caracteres.', 'error');
+          mostrarAvisoPanel(aviso, 'La contraseÃ±a debe tener al menos 6 caracteres.', 'error');
           return;
         }
         if (pass !== pass2) {
-          mostrarAvisoPanel(aviso, 'Las contraseñas no coinciden.', 'error');
+          mostrarAvisoPanel(aviso, 'Las contraseÃ±as no coinciden.', 'error');
           return;
         }
 
         const boton = $('btnRegistro');
         boton.disabled = true;
-        boton.textContent = 'Creando cuenta…';
+        boton.textContent = 'Creando cuentaâ€¦';
 
         const result = await window.AMORA_API.register(email, pass, nombre);
 
@@ -234,7 +234,7 @@
         boton.textContent = 'Crear mi cuenta';
 
         if (result.success) {
-          avisar('¡Cuenta creada! Entrando…', 'ok');
+          avisar('Â¡Cuenta creada! Entrandoâ€¦', 'ok');
           const user = result.data.user || {};
           setTimeout(() => irAlPanel(user), 600);
         } else {
@@ -242,7 +242,7 @@
         }
       });
 
-      /* ---------- Sesión existente ---------- */
+      /* ---------- SesiÃ³n existente ---------- */
       (async function comprobarSesion() {
         const token = window.AMORA_API.obtenerToken();
         if (!token) return;
